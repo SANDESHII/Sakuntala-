@@ -1,6 +1,8 @@
 /**
- * Static Dixon-Coles fallback strength multipliers (1.0 = league average)
- * Used only when historical MLE sample is insufficient.
+ * Static Dixon-Coles fallback strength multipliers (1.0 = league average).
+ * Undated hand-authored table reflecting ~2024-2025 club form; used ONLY for
+ * live fallback when historical MLE sample is insufficient, NEVER in backtests
+ * or past-date (asOfDate) predictions.
  */
 export const TEAM_STATS: Record<string, {
   attackStrength: number;
@@ -122,7 +124,8 @@ export const SEASON_START_MONTH: Record<string, number> = {
   'LIGUE_1': 7,
 };
 
-export const DECISION_LEAD_MS = 24 * 60 * 60 * 1000;
+// Assumed lead time before kickoff for football-data.co.uk opening price columns (not a logged bet timestamp).
+export const ASSUMED_OPENING_LEAD_MS = 24 * 60 * 60 * 1000;
 
 export const BACKTEST_CONFIG = {
   TRAIN_SEASONS: ['2223', '2324', '2425'] as readonly string[],

@@ -1,0 +1,6071 @@
+{
+  "totalMatches": 170,
+  "brierScore": 0.24231492169662525,
+  "marketBrier": 0.2372868263758029,
+  "brierVsMarket": 0.005028095320822351,
+  "over25Accuracy": 53.84615384615385,
+  "under25Accuracy": 38.16793893129771,
+  "totalPnl": 14.77,
+  "totalYield": 3.7598675833969994,
+  "avgClv": -0.03585599456164834,
+  "clvCoverage": 100,
+  "avgClvNoVig": 0.19025401196269728,
+  "clvStats": {
+    "avg": -0.03585599456164834,
+    "stdErr": 0.6897911338495573,
+    "ci95Low": -1.3878466169067805,
+    "ci95High": 1.3161346277834838,
+    "n": 170
+  },
+  "roi95CI": {
+    "low": -15.92977594686855,
+    "high": 23.44951111366255,
+    "stdErr": 10.045736495033443,
+    "nBets": 170
+  },
+  "maxDrawdown": 34.08,
+  "modelBreakdown": {
+    "mleFitted": 4030,
+    "heuristicFallback": 22,
+    "d4Mismatches": 0
+  },
+  "dataLineage": {
+    "source": "football-data.co.uk",
+    "seasons": [
+      "2223",
+      "2324",
+      "2425",
+      "2526",
+      "2627"
+    ],
+    "leagues": [
+      "EPL",
+      "LA_LIGA",
+      "BUNDESLIGA",
+      "SERIE_A",
+      "LIGUE_1"
+    ],
+    "matchesDownloaded": 7630,
+    "matchesEvaluated": 4052
+  },
+  "verdict": {
+    "status": "NO_EDGE",
+    "failingConditions": [
+      "brierVsMarket (0.00503) >= 0",
+      "avgClv (-0.04%) <= 0",
+      "roi95CI.low (-15.93%) <= 0"
+    ]
+  },
+  "edgeSegments": [
+    {
+      "segment": "Threshold Edge (3-5%)",
+      "min": 3,
+      "max": 5,
+      "count": 143,
+      "hits": 64,
+      "avgEdge": 3.706993006993008,
+      "avgClv": 0.019388216696160063,
+      "edgeSum": 530.1000000000001,
+      "clvSum": 2.772514987550889,
+      "clvCount": 143,
+      "hitRate": 0.44755244755244755
+    },
+    {
+      "segment": "High Edge (5-8%)",
+      "min": 5,
+      "max": 8,
+      "count": 26,
+      "hits": 7,
+      "avgEdge": 5.723076923076925,
+      "avgClv": -0.5974884896037602,
+      "edgeSum": 148.80000000000004,
+      "clvSum": -15.534700729697764,
+      "clvCount": 26,
+      "hitRate": 0.2692307692307692
+    },
+    {
+      "segment": "Elite Edge (8%+)",
+      "min": 8,
+      "max": 100,
+      "count": 1,
+      "hits": 0,
+      "avgEdge": 9.3,
+      "avgClv": 6.666666666666665,
+      "edgeSum": 9.3,
+      "clvSum": 6.666666666666665,
+      "clvCount": 1,
+      "hitRate": 0
+    }
+  ],
+  "leagueBreakdown": [
+    {
+      "league": "EPL",
+      "evaluated": 870,
+      "bets": 27,
+      "pnl": 21.36,
+      "yieldPct": 32.80337941628264,
+      "avgClv": 1.9305920307484654,
+      "brier": 0.24549802068105278
+    },
+    {
+      "league": "LA_LIGA",
+      "evaluated": 889,
+      "bets": 72,
+      "pnl": -54.88,
+      "yieldPct": -32.54863582443653,
+      "avgClv": -0.8570470665041475,
+      "brier": 0.24129209648013436
+    },
+    {
+      "league": "BUNDESLIGA",
+      "evaluated": 702,
+      "bets": 28,
+      "pnl": 8.11,
+      "yieldPct": 12.57364341085271,
+      "avgClv": 0.6874789556053987,
+      "brier": 0.22904165879471697
+    },
+    {
+      "league": "SERIE_A",
+      "evaluated": 880,
+      "bets": 26,
+      "pnl": 27.36,
+      "yieldPct": 45.89765100671141,
+      "avgClv": -0.2008314705295421,
+      "brier": 0.2500148988147263
+    },
+    {
+      "league": "LIGUE_1",
+      "evaluated": 711,
+      "bets": 17,
+      "pnl": 12.82,
+      "yieldPct": 36.739255014326645,
+      "avgClv": -0.6201122141513647,
+      "brier": 0.24327391775037843
+    }
+  ],
+  "equityCurve": [
+    {
+      "index": 1,
+      "date": "2024-08-19",
+      "cumPnl": -3.6,
+      "drawdown": 3.6
+    },
+    {
+      "index": 2,
+      "date": "2024-08-24",
+      "cumPnl": -5.5,
+      "drawdown": 5.5
+    },
+    {
+      "index": 4,
+      "date": "2024-08-29",
+      "cumPnl": -3.37,
+      "drawdown": 3.37
+    },
+    {
+      "index": 5,
+      "date": "2024-08-31",
+      "cumPnl": -6.37,
+      "drawdown": 6.37
+    },
+    {
+      "index": 7,
+      "date": "2024-09-26",
+      "cumPnl": -0.56,
+      "drawdown": 0.56
+    },
+    {
+      "index": 8,
+      "date": "2024-09-28",
+      "cumPnl": -2.96,
+      "drawdown": 2.96
+    },
+    {
+      "index": 10,
+      "date": "2024-10-26",
+      "cumPnl": -7.56,
+      "drawdown": 7.56
+    },
+    {
+      "index": 11,
+      "date": "2024-11-03",
+      "cumPnl": -8.96,
+      "drawdown": 8.96
+    },
+    {
+      "index": 12,
+      "date": "2024-11-09",
+      "cumPnl": -5.39,
+      "drawdown": 5.39
+    },
+    {
+      "index": 14,
+      "date": "2024-11-10",
+      "cumPnl": -3.7,
+      "drawdown": 3.7
+    },
+    {
+      "index": 15,
+      "date": "2024-11-23",
+      "cumPnl": -0.7,
+      "drawdown": 0.7
+    },
+    {
+      "index": 17,
+      "date": "2024-12-03",
+      "cumPnl": -5.6,
+      "drawdown": 5.6
+    },
+    {
+      "index": 18,
+      "date": "2024-12-04",
+      "cumPnl": -7.69,
+      "drawdown": 7.7
+    },
+    {
+      "index": 19,
+      "date": "2024-12-09",
+      "cumPnl": -10,
+      "drawdown": 10
+    },
+    {
+      "index": 21,
+      "date": "2024-12-21",
+      "cumPnl": -10.02,
+      "drawdown": 10.03
+    },
+    {
+      "index": 22,
+      "date": "2024-12-21",
+      "cumPnl": -7.91,
+      "drawdown": 7.91
+    },
+    {
+      "index": 24,
+      "date": "2025-01-03",
+      "cumPnl": -7.02,
+      "drawdown": 7.02
+    },
+    {
+      "index": 25,
+      "date": "2025-01-11",
+      "cumPnl": -8.82,
+      "drawdown": 8.82
+    },
+    {
+      "index": 27,
+      "date": "2025-01-18",
+      "cumPnl": -4.02,
+      "drawdown": 4.02
+    },
+    {
+      "index": 28,
+      "date": "2025-01-19",
+      "cumPnl": -6.22,
+      "drawdown": 6.22
+    },
+    {
+      "index": 29,
+      "date": "2025-01-19",
+      "cumPnl": -7.92,
+      "drawdown": 7.92
+    },
+    {
+      "index": 31,
+      "date": "2025-02-02",
+      "cumPnl": -6.81,
+      "drawdown": 6.81
+    },
+    {
+      "index": 32,
+      "date": "2025-02-09",
+      "cumPnl": -4.61,
+      "drawdown": 4.61
+    },
+    {
+      "index": 34,
+      "date": "2025-02-17",
+      "cumPnl": 3.31,
+      "drawdown": 0
+    },
+    {
+      "index": 35,
+      "date": "2025-02-22",
+      "cumPnl": 10.45,
+      "drawdown": 0
+    },
+    {
+      "index": 37,
+      "date": "2025-03-02",
+      "cumPnl": 6.55,
+      "drawdown": 3.9
+    },
+    {
+      "index": 38,
+      "date": "2025-03-02",
+      "cumPnl": 4.05,
+      "drawdown": 6.4
+    },
+    {
+      "index": 39,
+      "date": "2025-03-08",
+      "cumPnl": 6.23,
+      "drawdown": 4.22
+    },
+    {
+      "index": 41,
+      "date": "2025-03-16",
+      "cumPnl": 6.36,
+      "drawdown": 4.09
+    },
+    {
+      "index": 42,
+      "date": "2025-03-27",
+      "cumPnl": 4.86,
+      "drawdown": 5.59
+    },
+    {
+      "index": 44,
+      "date": "2025-03-29",
+      "cumPnl": -0.34,
+      "drawdown": 10.79
+    },
+    {
+      "index": 45,
+      "date": "2025-04-01",
+      "cumPnl": -3.84,
+      "drawdown": 14.29
+    },
+    {
+      "index": 46,
+      "date": "2025-04-19",
+      "cumPnl": -5.44,
+      "drawdown": 15.89
+    },
+    {
+      "index": 48,
+      "date": "2025-04-27",
+      "cumPnl": -0.21,
+      "drawdown": 10.66
+    },
+    {
+      "index": 49,
+      "date": "2025-04-27",
+      "cumPnl": 3.29,
+      "drawdown": 7.16
+    },
+    {
+      "index": 51,
+      "date": "2025-05-04",
+      "cumPnl": 4.46,
+      "drawdown": 5.99
+    },
+    {
+      "index": 52,
+      "date": "2025-05-04",
+      "cumPnl": 2.56,
+      "drawdown": 7.89
+    },
+    {
+      "index": 54,
+      "date": "2025-05-11",
+      "cumPnl": -1.44,
+      "drawdown": 11.89
+    },
+    {
+      "index": 55,
+      "date": "2025-05-17",
+      "cumPnl": -3.74,
+      "drawdown": 14.19
+    },
+    {
+      "index": 56,
+      "date": "2025-05-17",
+      "cumPnl": 0.48,
+      "drawdown": 9.97
+    },
+    {
+      "index": 58,
+      "date": "2025-05-17",
+      "cumPnl": 1.79,
+      "drawdown": 8.66
+    },
+    {
+      "index": 59,
+      "date": "2025-05-23",
+      "cumPnl": 6.57,
+      "drawdown": 3.88
+    },
+    {
+      "index": 61,
+      "date": "2025-05-24",
+      "cumPnl": 14.13,
+      "drawdown": 0
+    },
+    {
+      "index": 62,
+      "date": "2025-05-24",
+      "cumPnl": 11.13,
+      "drawdown": 3
+    },
+    {
+      "index": 63,
+      "date": "2025-05-24",
+      "cumPnl": 16.67,
+      "drawdown": 0
+    },
+    {
+      "index": 65,
+      "date": "2025-05-25",
+      "cumPnl": 22.99,
+      "drawdown": 0
+    },
+    {
+      "index": 66,
+      "date": "2025-05-25",
+      "cumPnl": 19.39,
+      "drawdown": 3.6
+    },
+    {
+      "index": 68,
+      "date": "2025-08-16",
+      "cumPnl": 19.71,
+      "drawdown": 3.28
+    },
+    {
+      "index": 69,
+      "date": "2025-08-22",
+      "cumPnl": 24.81,
+      "drawdown": 0
+    },
+    {
+      "index": 71,
+      "date": "2025-09-14",
+      "cumPnl": 32.35,
+      "drawdown": 0
+    },
+    {
+      "index": 72,
+      "date": "2025-09-14",
+      "cumPnl": 30.15,
+      "drawdown": 2.2
+    },
+    {
+      "index": 73,
+      "date": "2025-09-19",
+      "cumPnl": 28.05,
+      "drawdown": 4.3
+    },
+    {
+      "index": 75,
+      "date": "2025-09-27",
+      "cumPnl": 28.6,
+      "drawdown": 3.75
+    },
+    {
+      "index": 76,
+      "date": "2025-09-28",
+      "cumPnl": 25.7,
+      "drawdown": 6.65
+    },
+    {
+      "index": 78,
+      "date": "2025-10-04",
+      "cumPnl": 20.3,
+      "drawdown": 12.05
+    },
+    {
+      "index": 79,
+      "date": "2025-10-04",
+      "cumPnl": 24.33,
+      "drawdown": 8.02
+    },
+    {
+      "index": 81,
+      "date": "2025-10-18",
+      "cumPnl": 23.94,
+      "drawdown": 8.41
+    },
+    {
+      "index": 82,
+      "date": "2025-10-20",
+      "cumPnl": 21.44,
+      "drawdown": 10.91
+    },
+    {
+      "index": 83,
+      "date": "2025-10-26",
+      "cumPnl": 25.6,
+      "drawdown": 6.76
+    },
+    {
+      "index": 85,
+      "date": "2025-11-01",
+      "cumPnl": 27.22,
+      "drawdown": 5.13
+    },
+    {
+      "index": 86,
+      "date": "2025-11-01",
+      "cumPnl": 25.02,
+      "drawdown": 7.33
+    },
+    {
+      "index": 88,
+      "date": "2025-11-09",
+      "cumPnl": 30.35,
+      "drawdown": 2
+    },
+    {
+      "index": 89,
+      "date": "2025-11-22",
+      "cumPnl": 27.85,
+      "drawdown": 4.5
+    },
+    {
+      "index": 90,
+      "date": "2025-11-23",
+      "cumPnl": 25.55,
+      "drawdown": 6.8
+    },
+    {
+      "index": 92,
+      "date": "2025-11-29",
+      "cumPnl": 20.25,
+      "drawdown": 12.1
+    },
+    {
+      "index": 93,
+      "date": "2025-12-02",
+      "cumPnl": 18.55,
+      "drawdown": 13.8
+    },
+    {
+      "index": 95,
+      "date": "2025-12-06",
+      "cumPnl": 13.45,
+      "drawdown": 18.9
+    },
+    {
+      "index": 96,
+      "date": "2025-12-06",
+      "cumPnl": 11.85,
+      "drawdown": 20.5
+    },
+    {
+      "index": 98,
+      "date": "2026-01-01",
+      "cumPnl": 11.33,
+      "drawdown": 21.02
+    },
+    {
+      "index": 99,
+      "date": "2026-01-01",
+      "cumPnl": 14.84,
+      "drawdown": 17.51
+    },
+    {
+      "index": 100,
+      "date": "2026-01-14",
+      "cumPnl": 18.69,
+      "drawdown": 13.67
+    },
+    {
+      "index": 102,
+      "date": "2026-01-23",
+      "cumPnl": 13.79,
+      "drawdown": 18.57
+    },
+    {
+      "index": 103,
+      "date": "2026-01-25",
+      "cumPnl": 12.39,
+      "drawdown": 19.97
+    },
+    {
+      "index": 105,
+      "date": "2026-01-30",
+      "cumPnl": 19.02,
+      "drawdown": 13.33
+    },
+    {
+      "index": 106,
+      "date": "2026-02-07",
+      "cumPnl": 16.52,
+      "drawdown": 15.83
+    },
+    {
+      "index": 108,
+      "date": "2026-02-14",
+      "cumPnl": 16.72,
+      "drawdown": 15.63
+    },
+    {
+      "index": 109,
+      "date": "2026-02-22",
+      "cumPnl": 18.74,
+      "drawdown": 13.61
+    },
+    {
+      "index": 110,
+      "date": "2026-03-07",
+      "cumPnl": 22.49,
+      "drawdown": 9.86
+    },
+    {
+      "index": 112,
+      "date": "2026-04-21",
+      "cumPnl": 18.09,
+      "drawdown": 14.26
+    },
+    {
+      "index": 113,
+      "date": "2026-04-22",
+      "cumPnl": 22.65,
+      "drawdown": 9.7
+    },
+    {
+      "index": 115,
+      "date": "2026-05-08",
+      "cumPnl": 29.27,
+      "drawdown": 3.08
+    },
+    {
+      "index": 116,
+      "date": "2026-05-09",
+      "cumPnl": 27.47,
+      "drawdown": 4.88
+    },
+    {
+      "index": 117,
+      "date": "2026-05-09",
+      "cumPnl": 25.87,
+      "drawdown": 6.48
+    },
+    {
+      "index": 119,
+      "date": "2026-05-10",
+      "cumPnl": 36.67,
+      "drawdown": 0
+    },
+    {
+      "index": 120,
+      "date": "2026-05-13",
+      "cumPnl": 34.17,
+      "drawdown": 2.5
+    },
+    {
+      "index": 122,
+      "date": "2026-05-16",
+      "cumPnl": 41.51,
+      "drawdown": 0
+    },
+    {
+      "index": 123,
+      "date": "2026-05-16",
+      "cumPnl": 39.31,
+      "drawdown": 2.2
+    },
+    {
+      "index": 125,
+      "date": "2026-05-17",
+      "cumPnl": 45.51,
+      "drawdown": 0
+    },
+    {
+      "index": 126,
+      "date": "2026-05-17",
+      "cumPnl": 43.71,
+      "drawdown": 1.8
+    },
+    {
+      "index": 127,
+      "date": "2026-05-18",
+      "cumPnl": 48.03,
+      "drawdown": 0
+    },
+    {
+      "index": 129,
+      "date": "2026-05-23",
+      "cumPnl": 43.63,
+      "drawdown": 4.4
+    },
+    {
+      "index": 130,
+      "date": "2026-05-23",
+      "cumPnl": 41.03,
+      "drawdown": 7
+    },
+    {
+      "index": 132,
+      "date": "2026-05-24",
+      "cumPnl": 35.83,
+      "drawdown": 12.2
+    },
+    {
+      "index": 133,
+      "date": "2026-08-16",
+      "cumPnl": 38.23,
+      "drawdown": 9.8
+    },
+    {
+      "index": 134,
+      "date": "2026-08-29",
+      "cumPnl": 40.99,
+      "drawdown": 7.04
+    },
+    {
+      "index": 136,
+      "date": "2026-09-04",
+      "cumPnl": 43.37,
+      "drawdown": 4.66
+    },
+    {
+      "index": 137,
+      "date": "2026-09-06",
+      "cumPnl": 39.57,
+      "drawdown": 8.46
+    },
+    {
+      "index": 139,
+      "date": "2026-09-13",
+      "cumPnl": 34.97,
+      "drawdown": 13.06
+    },
+    {
+      "index": 140,
+      "date": "2026-09-14",
+      "cumPnl": 32.87,
+      "drawdown": 15.16
+    },
+    {
+      "index": 142,
+      "date": "2026-09-18",
+      "cumPnl": 28.37,
+      "drawdown": 19.66
+    },
+    {
+      "index": 143,
+      "date": "2026-09-19",
+      "cumPnl": 24.97,
+      "drawdown": 23.06
+    },
+    {
+      "index": 144,
+      "date": "2026-09-20",
+      "cumPnl": 28.29,
+      "drawdown": 19.74
+    },
+    {
+      "index": 146,
+      "date": "2026-10-10",
+      "cumPnl": 29.25,
+      "drawdown": 18.78
+    },
+    {
+      "index": 147,
+      "date": "2026-10-10",
+      "cumPnl": 26.25,
+      "drawdown": 21.78
+    },
+    {
+      "index": 149,
+      "date": "2026-10-10",
+      "cumPnl": 20.05,
+      "drawdown": 27.98
+    },
+    {
+      "index": 150,
+      "date": "2026-10-17",
+      "cumPnl": 17.75,
+      "drawdown": 30.28
+    },
+    {
+      "index": 152,
+      "date": "2026-10-25",
+      "cumPnl": 13.95,
+      "drawdown": 34.08
+    },
+    {
+      "index": 153,
+      "date": "2026-10-28",
+      "cumPnl": 17.69,
+      "drawdown": 30.34
+    },
+    {
+      "index": 154,
+      "date": "2026-10-30",
+      "cumPnl": 16.09,
+      "drawdown": 31.94
+    },
+    {
+      "index": 156,
+      "date": "2026-10-31",
+      "cumPnl": 22.67,
+      "drawdown": 25.36
+    },
+    {
+      "index": 157,
+      "date": "2026-10-31",
+      "cumPnl": 21.27,
+      "drawdown": 26.76
+    },
+    {
+      "index": 159,
+      "date": "2026-11-01",
+      "cumPnl": 23.37,
+      "drawdown": 24.66
+    },
+    {
+      "index": 160,
+      "date": "2026-11-07",
+      "cumPnl": 27.87,
+      "drawdown": 20.16
+    },
+    {
+      "index": 161,
+      "date": "2026-11-07",
+      "cumPnl": 26.07,
+      "drawdown": 21.96
+    },
+    {
+      "index": 163,
+      "date": "2026-11-08",
+      "cumPnl": 26.16,
+      "drawdown": 21.86
+    },
+    {
+      "index": 164,
+      "date": "2026-11-08",
+      "cumPnl": 23.46,
+      "drawdown": 24.56
+    },
+    {
+      "index": 166,
+      "date": "2026-11-21",
+      "cumPnl": 23.87,
+      "drawdown": 24.16
+    },
+    {
+      "index": 167,
+      "date": "2026-11-21",
+      "cumPnl": 20.67,
+      "drawdown": 27.36
+    },
+    {
+      "index": 169,
+      "date": "2026-11-22",
+      "cumPnl": 16.46,
+      "drawdown": 31.56
+    },
+    {
+      "index": 170,
+      "date": "2026-11-22",
+      "cumPnl": 14.76,
+      "drawdown": 33.26
+    }
+  ],
+  "matches": [
+    {
+      "date": "2026-11-23",
+      "match": {
+        "homeTeam": "BRENTFORD",
+        "awayTeam": "EVERTON",
+        "actualScore": [
+          4,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5088646873074717
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-23",
+      "match": {
+        "homeTeam": "LEVANTE",
+        "awayTeam": "ELCHE",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5366261699362213
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-23",
+      "match": {
+        "homeTeam": "MONZA",
+        "awayTeam": "FIORENTINA",
+        "actualScore": [
+          3,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5456001120024652
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "HULL",
+        "awayTeam": "BRIGHTON",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4918877678465327
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "LIVERPOOL",
+        "awayTeam": "MAN_UTD",
+        "actualScore": [
+          4,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6312684923497845
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "BARCELONA",
+        "awayTeam": "VILLARREAL",
+        "actualScore": [
+          3,
+          2
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.6796440089796371
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.048,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -2.1,
+      "clv": -16.666666666666664,
+      "clvNoVig": -16.422723295093565,
+      "stake": 2.1,
+      "takenOdds": 5,
+      "closingOdds": 6
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "SANTANDER",
+        "awayTeam": "REAL_SOCIEDAD",
+        "actualScore": [
+          3,
+          2
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6265490869737205
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "OSASUNA",
+        "awayTeam": "MALAGA",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5009690094704019
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "GETAFE",
+        "awayTeam": "ATLETICO",
+        "actualScore": [
+          0,
+          3
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.3594362694962482
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "AUGSBURG",
+        "awayTeam": "MAINZ",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6121417849687575
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "WERDER_BREMEN",
+        "awayTeam": "HAMBURGER_SV",
+        "actualScore": [
+          4,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5946317129917709
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "JUVENTUS",
+        "awayTeam": "VENEZIA",
+        "actualScore": [
+          4,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5055144078698962
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "BOLOGNA",
+        "awayTeam": "UDINESE",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.46274905871761157
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "SASSUOLO",
+        "awayTeam": "GENOA",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4759940302168235
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "MILAN",
+        "awayTeam": "FROSINONE",
+        "actualScore": [
+          5,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6503610430030684
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "ATALANTA",
+        "awayTeam": "INTER",
+        "actualScore": [
+          4,
+          4
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.5750905117515062
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.033,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -1.7,
+      "clv": 0,
+      "clvNoVig": 0,
+      "stake": 1.7,
+      "takenOdds": 3,
+      "closingOdds": 3
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "PARIS_FC",
+        "awayTeam": "ANGERS",
+        "actualScore": [
+          4,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4783592123689427
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "LORIENT",
+        "awayTeam": "RENNES",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5562773499262791
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-22",
+      "match": {
+        "homeTeam": "MARSEILLE",
+        "awayTeam": "LE_MANS",
+        "actualScore": [
+          2,
+          3
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.627920519807634
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "MAN_CITY",
+        "awayTeam": "FULHAM",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5431547401073328
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "ASTON_VILLA",
+        "awayTeam": "SUNDERLAND",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.49189955920462736
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "BOURNEMOUTH",
+        "awayTeam": "NOTTINGHAM_FOREST",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5291205836291726
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "CHELSEA",
+        "awayTeam": "LEEDS",
+        "actualScore": [
+          1,
+          4
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5386982696904429
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "COVENTRY",
+        "awayTeam": "CRYSTAL_PALACE",
+        "actualScore": [
+          3,
+          2
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5020499045175375
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "TOTTENHAM",
+        "awayTeam": "IPSWICH",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6001548498061506
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "NEWCASTLE",
+        "awayTeam": "ARSENAL",
+        "actualScore": [
+          2,
+          2
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.47847289715924024
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "ALAVES",
+        "awayTeam": "LA_CORUNA",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4152351713149294
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "RAYO_VALLECANO",
+        "awayTeam": "VALENCIA",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4386615982954708
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "SEVILLA",
+        "awayTeam": "BETIS",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5376795821680856
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "REAL_MADRID",
+        "awayTeam": "CELTA_VIGO",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.5803821728501058
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.04,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -2.1,
+      "clv": -5.88235294117646,
+      "clvNoVig": -5.720681507275205,
+      "stake": 2.1,
+      "takenOdds": 3.2,
+      "closingOdds": 3.4
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "FRANKFURT",
+        "awayTeam": "HOFFENHEIM",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6880284572276006
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "ELVERSBERG",
+        "awayTeam": "FREIBURG",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.637010282347444
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "LEVERKUSEN",
+        "awayTeam": "PADERBORN",
+        "actualScore": [
+          4,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6096353068521229
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "GLADBACH",
+        "awayTeam": "DORTMUND",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6097495316547829
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "UNION_BERLIN",
+        "awayTeam": "RB_LEIPZIG",
+        "actualScore": [
+          1,
+          5
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5799988296353282
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "SCHALKE_04",
+        "awayTeam": "STUTTGART",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5698565744850917
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "COMO",
+        "awayTeam": "CAGLIARI",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.49044990633687996
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.038,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 3.3,
+      "clv": -9.090909090909093,
+      "clvNoVig": -9.476344236978807,
+      "stake": 2.2,
+      "takenOdds": 2.5,
+      "closingOdds": 2.75
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "LAZIO",
+        "awayTeam": "LECCE",
+        "actualScore": [
+          3,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.44359732752950054
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.049,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -2.9,
+      "clv": 3.4782608695652195,
+      "clvNoVig": 3.9743923046925866,
+      "stake": 2.9,
+      "takenOdds": 2.38,
+      "closingOdds": 2.3
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "PARMA",
+        "awayTeam": "ROMA",
+        "actualScore": [
+          1,
+          5
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.4519703028990986
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.055,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -3.2,
+      "clv": -16.666666666666664,
+      "clvNoVig": -16.191325014854428,
+      "stake": 3.2,
+      "takenOdds": 2.5,
+      "closingOdds": 3
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "NAPOLI",
+        "awayTeam": "TORINO",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4771158153834126
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "NICE",
+        "awayTeam": "PSG",
+        "actualScore": [
+          2,
+          3
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6183055318737107
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "LENS",
+        "awayTeam": "TOULOUSE",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5101397085992115
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "LILLE",
+        "awayTeam": "LYON",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.489676053481757
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "MONACO",
+        "awayTeam": "AUXERRE",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5625038202314075
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-21",
+      "match": {
+        "homeTeam": "STRASBOURG",
+        "awayTeam": "BREST",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5824788945189872
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-20",
+      "match": {
+        "homeTeam": "ATHLETIC_BILBAO",
+        "awayTeam": "ESPANYOL",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4561958663671635
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-20",
+      "match": {
+        "homeTeam": "BAYERN",
+        "awayTeam": "KOLN",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.7710762164599448
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-20",
+      "match": {
+        "homeTeam": "TROYES",
+        "awayTeam": "LE_HAVRE",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.45741752300724015
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "BRIGHTON",
+        "awayTeam": "BRENTFORD",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5738019735440171
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "CRYSTAL_PALACE",
+        "awayTeam": "LIVERPOOL",
+        "actualScore": [
+          1,
+          3
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.552294311352057
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "IPSWICH",
+        "awayTeam": "BOURNEMOUTH",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6062610655837263
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "SUNDERLAND",
+        "awayTeam": "CHELSEA",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5064003976211433
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "MAN_UTD",
+        "awayTeam": "ASTON_VILLA",
+        "actualScore": [
+          4,
+          4
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5866421020060965
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "ELCHE",
+        "awayTeam": "BETIS",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5489770093062789
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "REAL_SOCIEDAD",
+        "awayTeam": "RAYO_VALLECANO",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.51537009816997
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "CELTA_VIGO",
+        "awayTeam": "LEVANTE",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.525744178067514
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "VILLARREAL",
+        "awayTeam": "GETAFE",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4370751713434499
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "ATLETICO",
+        "awayTeam": "BARCELONA",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.5671195201656416
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.055,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -2.7,
+      "clv": 6.25,
+      "clvNoVig": 6.0678010816514805,
+      "stake": 2.7,
+      "takenOdds": 3.4,
+      "closingOdds": 3.2
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "KOLN",
+        "awayTeam": "LEVERKUSEN",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.628341885021527
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "FREIBURG",
+        "awayTeam": "UNION_BERLIN",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5254918522925723
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "HOFFENHEIM",
+        "awayTeam": "SCHALKE_04",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5603749781000142
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "NAPOLI",
+        "awayTeam": "LAZIO",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.45211297490913077
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "GENOA",
+        "awayTeam": "MILAN",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.44528487356313834
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "MONZA",
+        "awayTeam": "ATALANTA",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5841737884406167
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "INTER",
+        "awayTeam": "COMO",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.5249114522811752
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.033,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 3.097,
+      "clv": 0,
+      "clvNoVig": 0,
+      "stake": 1.9,
+      "takenOdds": 2.63,
+      "closingOdds": 2.63
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "FIORENTINA",
+        "awayTeam": "JUVENTUS",
+        "actualScore": [
+          2,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.46977310906293057
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "RENNES",
+        "awayTeam": "LILLE",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5412958540513053
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "ANGERS",
+        "awayTeam": "NICE",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4814006506087522
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "BREST",
+        "awayTeam": "LYON",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5605060428616054
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "LE_HAVRE",
+        "awayTeam": "LORIENT",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.45161462369446986
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "LE_MANS",
+        "awayTeam": "MONACO",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5804026496281459
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-08",
+      "match": {
+        "homeTeam": "LENS",
+        "awayTeam": "MARSEILLE",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5930120773506393
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "LEEDS",
+        "awayTeam": "TOTTENHAM",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5187672675717866
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "ARSENAL",
+        "awayTeam": "HULL",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.45993414328151155
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.052000000000000005,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 4.5,
+      "clv": -9.090909090909093,
+      "clvNoVig": -9.476344236978807,
+      "stake": 3,
+      "takenOdds": 2.5,
+      "closingOdds": 2.75
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "FULHAM",
+        "awayTeam": "NEWCASTLE",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5417038685304859
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "NOTTINGHAM_FOREST",
+        "awayTeam": "MAN_CITY",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5091177290430419
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "MALAGA",
+        "awayTeam": "SANTANDER",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6085592066794846
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "ESPANYOL",
+        "awayTeam": "LA_CORUNA",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.48047527689614505
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "OSASUNA",
+        "awayTeam": "ATHLETIC_BILBAO",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.42331863353447463
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "VALENCIA",
+        "awayTeam": "REAL_MADRID",
+        "actualScore": [
+          0,
+          3
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.4918698879447122
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.054000000000000006,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -3,
+      "clv": -8.333333333333337,
+      "clvNoVig": -7.417929292929292,
+      "stake": 3,
+      "takenOdds": 2.75,
+      "closingOdds": 3
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "DORTMUND",
+        "awayTeam": "ELVERSBERG",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6593860983099524
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "MAINZ",
+        "awayTeam": "BAYERN",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.7007941550276788
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "PADERBORN",
+        "awayTeam": "FRANKFURT",
+        "actualScore": [
+          2,
+          2
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5641590376898918
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "RB_LEIPZIG",
+        "awayTeam": "AUGSBURG",
+        "actualScore": [
+          5,
+          2
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6833292020827554
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "STUTTGART",
+        "awayTeam": "WERDER_BREMEN",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6836181164315613
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "CAGLIARI",
+        "awayTeam": "FROSINONE",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6104697077709001
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "TORINO",
+        "awayTeam": "LECCE",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.42563654978326537
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "PARMA",
+        "awayTeam": "BOLOGNA",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.3732363089671684
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "ROMA",
+        "awayTeam": "SASSUOLO",
+        "actualScore": [
+          3,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.5906903658366147
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.036000000000000004,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -1.8,
+      "clv": 6.666666666666665,
+      "clvNoVig": 6.68449197860963,
+      "stake": 1.8,
+      "takenOdds": 3.2,
+      "closingOdds": 3
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "AUXERRE",
+        "awayTeam": "PARIS_FC",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4816521100706088
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-07",
+      "match": {
+        "homeTeam": "PSG",
+        "awayTeam": "TROYES",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6745903958842774
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-06",
+      "match": {
+        "homeTeam": "EVERTON",
+        "awayTeam": "COVENTRY",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4491327103702891
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-06",
+      "match": {
+        "homeTeam": "SEVILLA",
+        "awayTeam": "ALAVES",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4627779826348245
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-06",
+      "match": {
+        "homeTeam": "HAMBURGER_SV",
+        "awayTeam": "GLADBACH",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6197103838303176
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-06",
+      "match": {
+        "homeTeam": "VENEZIA",
+        "awayTeam": "UDINESE",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.46838352749961015
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-06",
+      "match": {
+        "homeTeam": "TOULOUSE",
+        "awayTeam": "STRASBOURG",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5412589794267609
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-02",
+      "match": {
+        "homeTeam": "NEWCASTLE",
+        "awayTeam": "EVERTON",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5402883387095739
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-02",
+      "match": {
+        "homeTeam": "LA_CORUNA",
+        "awayTeam": "OSASUNA",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.47389348770064815
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-02",
+      "match": {
+        "homeTeam": "SASSUOLO",
+        "awayTeam": "FIORENTINA",
+        "actualScore": [
+          2,
+          4
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5406421375152416
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-02",
+      "match": {
+        "homeTeam": "ATALANTA",
+        "awayTeam": "PARMA",
+        "actualScore": [
+          0,
+          3
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.48545548921906667
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-02",
+      "match": {
+        "homeTeam": "LORIENT",
+        "awayTeam": "BREST",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4969465553045641
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "LIVERPOOL",
+        "awayTeam": "ARSENAL",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.465955993295448
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "GETAFE",
+        "awayTeam": "SEVILLA",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.35384931144853904
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "SANTANDER",
+        "awayTeam": "REAL_MADRID",
+        "actualScore": [
+          0,
+          3
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.7158340052285171
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "ELCHE",
+        "awayTeam": "VALENCIA",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.44088313306917876
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "ATHLETIC_BILBAO",
+        "awayTeam": "REAL_SOCIEDAD",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4653803837578612
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "UNION_BERLIN",
+        "awayTeam": "KOLN",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5405033431359788
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "FRANKFURT",
+        "awayTeam": "HAMBURGER_SV",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6344188183960556
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "COMO",
+        "awayTeam": "VENEZIA",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.5439687697999133
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.047,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 5,
+      "clv": 0,
+      "clvNoVig": 0,
+      "stake": 2.5,
+      "takenOdds": 3,
+      "closingOdds": 3
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "FROSINONE",
+        "awayTeam": "TORINO",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6372254304416505
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "LAZIO",
+        "awayTeam": "CAGLIARI",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.468265092069703
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "LECCE",
+        "awayTeam": "GENOA",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.36664260268193277
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "JUVENTUS",
+        "awayTeam": "NAPOLI",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.42434498106453733
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "STRASBOURG",
+        "awayTeam": "AUXERRE",
+        "actualScore": [
+          5,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5601235644026875
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "LYON",
+        "awayTeam": "ANGERS",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5472940421419168
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "PARIS_FC",
+        "awayTeam": "MONACO",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5218637065203701
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-11-01",
+      "match": {
+        "homeTeam": "MARSEILLE",
+        "awayTeam": "TOULOUSE",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5643832534172006
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "CHELSEA",
+        "awayTeam": "MAN_UTD",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6093259642228444
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "BOURNEMOUTH",
+        "awayTeam": "LEEDS",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5446156968159322
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "BRENTFORD",
+        "awayTeam": "NOTTINGHAM_FOREST",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.527956458555979
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "COVENTRY",
+        "awayTeam": "SUNDERLAND",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4052320867044485
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "HULL",
+        "awayTeam": "IPSWICH",
+        "actualScore": [
+          2,
+          2
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5420447272489877
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "MAN_CITY",
+        "awayTeam": "BRIGHTON",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.570273548814034
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.035,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 3.6000000000000005,
+      "clv": 19.999999999999996,
+      "clvNoVig": 19.319390287132233,
+      "stake": 1.8,
+      "takenOdds": 3,
+      "closingOdds": 2.5
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "TOTTENHAM",
+        "awayTeam": "CRYSTAL_PALACE",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5378215328581889
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "ASTON_VILLA",
+        "awayTeam": "FULHAM",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.513806489446297
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "LEVANTE",
+        "awayTeam": "ATLETICO",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5509589763481465
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "RAYO_VALLECANO",
+        "awayTeam": "CELTA_VIGO",
+        "actualScore": [
+          3,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.47168058863693535
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "BETIS",
+        "awayTeam": "MALAGA",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5950592056141706
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "BARCELONA",
+        "awayTeam": "ALAVES",
+        "actualScore": [
+          6,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.6130481950173153
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.064,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -2.9,
+      "clv": -13.4,
+      "clvNoVig": -13.735154236522561,
+      "stake": 2.9,
+      "takenOdds": 4.33,
+      "closingOdds": 5
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "AUGSBURG",
+        "awayTeam": "FREIBURG",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5951178544951423
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "LEVERKUSEN",
+        "awayTeam": "STUTTGART",
+        "actualScore": [
+          2,
+          4
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6784003445382659
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "GLADBACH",
+        "awayTeam": "PADERBORN",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5955040010339432
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "SCHALKE_04",
+        "awayTeam": "RB_LEIPZIG",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.5431327670659895
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.031,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 2.9749999999999996,
+      "clv": 19.56521739130437,
+      "clvNoVig": 20.24872448979591,
+      "stake": 1.7,
+      "takenOdds": 2.75,
+      "closingOdds": 2.3
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "WERDER_BREMEN",
+        "awayTeam": "HOFFENHEIM",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6522544168389867
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "BAYERN",
+        "awayTeam": "DORTMUND",
+        "actualScore": [
+          2,
+          2
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.6682211659288199
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.03,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -1.4,
+      "clv": 6.666666666666665,
+      "clvNoVig": 7.500000000000018,
+      "stake": 1.4,
+      "takenOdds": 4,
+      "closingOdds": 3.75
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "BOLOGNA",
+        "awayTeam": "MONZA",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.512343219669367
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "UDINESE",
+        "awayTeam": "ROMA",
+        "actualScore": [
+          2,
+          5
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.48344545111869375
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "MILAN",
+        "awayTeam": "INTER",
+        "actualScore": [
+          3,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5424995925001923
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-31",
+      "match": {
+        "homeTeam": "TROYES",
+        "awayTeam": "LE_MANS",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5250138713464064
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-30",
+      "match": {
+        "homeTeam": "VILLARREAL",
+        "awayTeam": "ESPANYOL",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5890978897788112
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-30",
+      "match": {
+        "homeTeam": "ELVERSBERG",
+        "awayTeam": "MAINZ",
+        "actualScore": [
+          4,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6481911062365224
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-30",
+      "match": {
+        "homeTeam": "LE_HAVRE",
+        "awayTeam": "PSG",
+        "actualScore": [
+          1,
+          5
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.5789851176860735
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.031,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -1.6,
+      "clv": 0,
+      "clvNoVig": 0,
+      "stake": 1.6,
+      "takenOdds": 3,
+      "closingOdds": 3
+    },
+    {
+      "date": "2026-10-30",
+      "match": {
+        "homeTeam": "NICE",
+        "awayTeam": "RENNES",
+        "actualScore": [
+          5,
+          2
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5961324516807294
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-30",
+      "match": {
+        "homeTeam": "LILLE",
+        "awayTeam": "LENS",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.47155581501367244
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-29",
+      "match": {
+        "homeTeam": "FROSINONE",
+        "awayTeam": "LECCE",
+        "actualScore": [
+          5,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5619261188161522
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-29",
+      "match": {
+        "homeTeam": "FIORENTINA",
+        "awayTeam": "ATALANTA",
+        "actualScore": [
+          2,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5346452382108897
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-28",
+      "match": {
+        "homeTeam": "MILAN",
+        "awayTeam": "BOLOGNA",
+        "actualScore": [
+          2,
+          4
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4360093708116697
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-28",
+      "match": {
+        "homeTeam": "PARMA",
+        "awayTeam": "UDINESE",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4068086358969849
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-28",
+      "match": {
+        "homeTeam": "VENEZIA",
+        "awayTeam": "INTER",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.5977837250834006
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.033,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 3.74,
+      "clv": 6.666666666666665,
+      "clvNoVig": 6.68449197860963,
+      "stake": 1.7,
+      "takenOdds": 3.2,
+      "closingOdds": 3
+    },
+    {
+      "date": "2026-10-28",
+      "match": {
+        "homeTeam": "GENOA",
+        "awayTeam": "JUVENTUS",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4092975786789335
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-28",
+      "match": {
+        "homeTeam": "MONZA",
+        "awayTeam": "NAPOLI",
+        "actualScore": [
+          1,
+          4
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5095483978369751
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-27",
+      "match": {
+        "homeTeam": "SASSUOLO",
+        "awayTeam": "LAZIO",
+        "actualScore": [
+          2,
+          6
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5084372037020424
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-27",
+      "match": {
+        "homeTeam": "ROMA",
+        "awayTeam": "CAGLIARI",
+        "actualScore": [
+          4,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.47720853289502035
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-27",
+      "match": {
+        "homeTeam": "TORINO",
+        "awayTeam": "COMO",
+        "actualScore": [
+          1,
+          3
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4742088390798463
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-26",
+      "match": {
+        "homeTeam": "SEVILLA",
+        "awayTeam": "OSASUNA",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4818979998961461
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-26",
+      "match": {
+        "homeTeam": "PSG",
+        "awayTeam": "LYON",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6446879187907413
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "CRYSTAL_PALACE",
+        "awayTeam": "NEWCASTLE",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5695696553833595
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "HULL",
+        "awayTeam": "BRENTFORD",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5223166282926995
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "LIVERPOOL",
+        "awayTeam": "BRIGHTON",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5957150953807208
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "MAN_UTD",
+        "awayTeam": "BOURNEMOUTH",
+        "actualScore": [
+          0,
+          3
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6099559494113993
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "SUNDERLAND",
+        "awayTeam": "LEEDS",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.45106767042330376
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "ATHLETIC_BILBAO",
+        "awayTeam": "GETAFE",
+        "actualScore": [
+          4,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.330674135634737
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "CELTA_VIGO",
+        "awayTeam": "BETIS",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5260646302630947
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "REAL_SOCIEDAD",
+        "awayTeam": "LEVANTE",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5808699290366438
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "BARCELONA",
+        "awayTeam": "REAL_MADRID",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "UNDER_25",
+        "rawProbability": 0.6389106330241824
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": 0.055999999999999994,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": -2.5,
+      "clv": -9.999999999999998,
+      "clvNoVig": -9.927066450567256,
+      "stake": 2.5,
+      "takenOdds": 4.5,
+      "closingOdds": 5
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "HOFFENHEIM",
+        "awayTeam": "LEVERKUSEN",
+        "actualScore": [
+          3,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6713489090854438
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "FREIBURG",
+        "awayTeam": "BAYERN",
+        "actualScore": [
+          1,
+          3
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6767898816337016
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "INTER",
+        "awayTeam": "FIORENTINA",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5938398132449553
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "ATALANTA",
+        "awayTeam": "FROSINONE",
+        "actualScore": [
+          4,
+          4
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6182333459762455
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "GENOA",
+        "awayTeam": "VENEZIA",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.44338531298468364
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "LECCE",
+        "awayTeam": "JUVENTUS",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4186514243366844
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "UDINESE",
+        "awayTeam": "MILAN",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.48356545320442057
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "MONACO",
+        "awayTeam": "LILLE",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.500530384218769
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "ANGERS",
+        "awayTeam": "LORIENT",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.44073452003915714
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "AUXERRE",
+        "awayTeam": "LE_MANS",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5534862352822971
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "MARSEILLE",
+        "awayTeam": "LE_HAVRE",
+        "actualScore": [
+          4,
+          3
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5655595120347431
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "RENNES",
+        "awayTeam": "STRASBOURG",
+        "actualScore": [
+          3,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6513178024139851
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-25",
+      "match": {
+        "homeTeam": "TOULOUSE",
+        "awayTeam": "TROYES",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5501614364689024
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "ASTON_VILLA",
+        "awayTeam": "MAN_CITY",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5508914858791406
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "ARSENAL",
+        "awayTeam": "EVERTON",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4556059368810355
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "COVENTRY",
+        "awayTeam": "FULHAM",
+        "actualScore": [
+          0,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.47232772880130486
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "CHELSEA",
+        "awayTeam": "TOTTENHAM",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6011232910647601
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "RAYO_VALLECANO",
+        "awayTeam": "ELCHE",
+        "actualScore": [
+          0,
+          3
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5140571276483091
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "SANTANDER",
+        "awayTeam": "ESPANYOL",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6307597293770173
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "VALENCIA",
+        "awayTeam": "VILLARREAL",
+        "actualScore": [
+          1,
+          2
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4791680430994544
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "ATLETICO",
+        "awayTeam": "LA_CORUNA",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5464162878336092
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "AUGSBURG",
+        "awayTeam": "UNION_BERLIN",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5687606243418281
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "KOLN",
+        "awayTeam": "SCHALKE_04",
+        "actualScore": [
+          0,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.545181542137472
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "MAINZ",
+        "awayTeam": "WERDER_BREMEN",
+        "actualScore": [
+          2,
+          3
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5993403724020666
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "PADERBORN",
+        "awayTeam": "HAMBURGER_SV",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5555950634315142
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "RB_LEIPZIG",
+        "awayTeam": "ELVERSBERG",
+        "actualScore": [
+          4,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.7350985206528126
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "DORTMUND",
+        "awayTeam": "FRANKFURT",
+        "actualScore": [
+          1,
+          0
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.6437314184566612
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "CAGLIARI",
+        "awayTeam": "BOLOGNA",
+        "actualScore": [
+          0,
+          2
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.40428050580880137
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "COMO",
+        "awayTeam": "SASSUOLO",
+        "actualScore": [
+          2,
+          0
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5765479465473273
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "NAPOLI",
+        "awayTeam": "ROMA",
+        "actualScore": [
+          3,
+          3
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.4123244413202501
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "LAZIO",
+        "awayTeam": "PARMA",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "SERIE_A"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.41448669385669173
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-24",
+      "match": {
+        "homeTeam": "LENS",
+        "awayTeam": "PARIS_FC",
+        "actualScore": [
+          2,
+          1
+        ],
+        "league": "LIGUE_1"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5167511730520906
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-23",
+      "match": {
+        "homeTeam": "IPSWICH",
+        "awayTeam": "NOTTINGHAM_FOREST",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "EPL"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.5495329537301586
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-23",
+      "match": {
+        "homeTeam": "ALAVES",
+        "awayTeam": "MALAGA",
+        "actualScore": [
+          1,
+          1
+        ],
+        "league": "LA_LIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.48124299429574224
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": false,
+      "isUnder25Correct": true,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    },
+    {
+      "date": "2026-10-23",
+      "match": {
+        "homeTeam": "STUTTGART",
+        "awayTeam": "GLADBACH",
+        "actualScore": [
+          2,
+          3
+        ],
+        "league": "BUNDESLIGA"
+      },
+      "prediction": {
+        "predictionType": "NO_BET",
+        "rawProbability": 0.7208126307881888
+      },
+      "modelSource": "MLE_FITTED",
+      "marketEdge": null,
+      "isOver25Correct": true,
+      "isUnder25Correct": false,
+      "pnl": 0,
+      "clv": null,
+      "clvNoVig": null,
+      "stake": 0,
+      "takenOdds": null,
+      "closingOdds": null
+    }
+  ]
+}

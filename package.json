@@ -12,7 +12,8 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "verify:math": "tsx scripts/verify_math_accuracy.ts",
-    "verify:fit": "tsx scripts/verify_fit_convergence.ts"
+    "verify:fit": "tsx scripts/verify_fit_convergence.ts",
+    "verify:leakage": "tsx scripts/verify_leakage.ts"
   },
   "dependencies": {
     "compression": "^1.8.2",

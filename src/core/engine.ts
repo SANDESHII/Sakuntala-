@@ -20,30 +20,31 @@ import {
 } from './constants';
 import { DixonColes } from './math';
 import * as FreeDataService from '../services/freeDataService';
-import { loadBacktestDataset, CsvHistoricalMatch, assertDistinctSnapshots } from '../services/footballDataCsv';
+import { loadBacktestDataset, CsvHistoricalMatch } from '../services/footballDataCsv';
 import * as Calibration from './calibration';
 import { resolveTeam, formatTeamName, LEAGUE_TEAMS } from '../data/teamIds';
 import { logger } from '../services/logger';
 
+const NEUTRAL_TEAM_PRIOR: InternalTeamData = {
+  attackStrength: 1.0,
+  defenseStrength: 1.0,
+};
+
 /**
  * Resolve fallback attack/defense strength multipliers.
+ * Past-date (asOfDate) and backtest fallbacks always use neutral 1.0/1.0 priors
+ * so undated TEAM_STATS cannot introduce hindsight bias.
  */
 async function resolveTeamData(
   teamName: string,
   leagueKey: string,
   asOfDate?: string
 ): Promise<{ data: InternalTeamData; dataSource: 'LIVE' | 'FALLBACK_STATIC' }> {
-  // (H2 fix) Fallback priors IDENTICAL in backtest and live: static TEAM_STATS for
-  // as-of-date predictions (current API stats must never leak into past predictions),
-  // live API stats only for genuinely current predictions.
-  const staticData = TEAM_STATS[resolveTeam(teamName).id] || {
-    attackStrength: 1.0,
-    defenseStrength: 1.0,
-  };
   if (asOfDate) {
-    return { data: staticData, dataSource: 'FALLBACK_STATIC' };
+    return { data: { ...NEUTRAL_TEAM_PRIOR }, dataSource: 'FALLBACK_STATIC' };
   }
   const live = await FreeDataService.getTeamStats(teamName, leagueKey);
+  const staticData = TEAM_STATS[resolveTeam(teamName).id] || NEUTRAL_TEAM_PRIOR;
   return {
     data: live || staticData,
     dataSource: live ? 'LIVE' : 'FALLBACK_STATIC',
@@ -468,8 +469,8 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
             match.away,
             league,
             {
-              over25: { bestPrice: match.takenPrices?.over25 || 0 },
-              under25: { bestPrice: match.takenPrices?.under25 || 0 },
+              over25: { bestPrice: match.fileOpeningPrices?.over25 || 0 },
+              under25: { bestPrice: match.fileOpeningPrices?.under25 || 0 },
             },
             cutoffIso,
             undefined,
@@ -520,52 +521,48 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
               ? match.closingPrices?.under25
               : null;
 
+          // Approximate CLV (assumed timing): compares the CSV file's opening price against
+          // the CSV closing price (no real bet-placement timestamp exists in CSV files).
           if (match.closingPrices) {
-            try {
-              assertDistinctSnapshots(match.takenPrices, match.closingPrices, match.takenAt, match.closedAt);
+            if (
+              prediction.predictionType !== 'NO_BET' &&
+              closingPrice &&
+              closingPrice > 1 &&
+              prediction.marketOdds &&
+              prediction.marketOdds > 1
+            ) {
+              validClosingPrice = closingPrice;
+              clv = (prediction.marketOdds / closingPrice - 1) * 100;
+              clvSum += clv;
+              clvCount++;
+              clvValues.push(clv);
+              lStats.clvSum += clv;
+              lStats.clvCount++;
+            }
 
-              if (
-                prediction.predictionType !== 'NO_BET' &&
-                closingPrice &&
-                closingPrice > 1 &&
-                prediction.marketOdds &&
-                prediction.marketOdds > 1
-              ) {
-                validClosingPrice = closingPrice;
-                clv = (prediction.marketOdds / closingPrice - 1) * 100;
-                clvSum += clv;
-                clvCount++;
-                clvValues.push(clv);
-                lStats.clvSum += clv;
-                lStats.clvCount++;
-              }
+            const takenNoVig =
+              prediction.predictionType === 'OVER_25'
+                ? match.fileOpeningPrices?.over25NoVig
+                : prediction.predictionType === 'UNDER_25'
+                ? match.fileOpeningPrices?.under25NoVig
+                : null;
+            const closingNoVig =
+              prediction.predictionType === 'OVER_25'
+                ? match.closingPrices?.over25NoVig
+                : prediction.predictionType === 'UNDER_25'
+                ? match.closingPrices?.under25NoVig
+                : null;
 
-              const takenNoVig =
-                prediction.predictionType === 'OVER_25'
-                  ? match.takenPrices?.over25NoVig
-                  : prediction.predictionType === 'UNDER_25'
-                  ? match.takenPrices?.under25NoVig
-                  : null;
-              const closingNoVig =
-                prediction.predictionType === 'OVER_25'
-                  ? match.closingPrices?.over25NoVig
-                  : prediction.predictionType === 'UNDER_25'
-                  ? match.closingPrices?.under25NoVig
-                  : null;
-
-              if (
-                prediction.predictionType !== 'NO_BET' &&
-                takenNoVig &&
-                takenNoVig > 1 &&
-                closingNoVig &&
-                closingNoVig > 1
-              ) {
-                clvNoVig = (takenNoVig / closingNoVig - 1) * 100;
-                clvNoVigSum += clvNoVig;
-                clvNoVigCount++;
-              }
-            } catch (err: unknown) {
-              logger.warn('runBacktest_clv', `Skipping invalid CLV snapshot for ${match.home} vs ${match.away}: ${(err as Error).message}`);
+            if (
+              prediction.predictionType !== 'NO_BET' &&
+              takenNoVig &&
+              takenNoVig > 1 &&
+              closingNoVig &&
+              closingNoVig > 1
+            ) {
+              clvNoVig = (takenNoVig / closingNoVig - 1) * 100;
+              clvNoVigSum += clvNoVig;
+              clvNoVigCount++;
             }
           }
 
@@ -627,7 +624,7 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
             clv,
             clvNoVig,
             stake: prediction.recommendedStake,
-            takenOdds: prediction.marketOdds,
+            fileOpeningOdds: prediction.marketOdds,
             closingOdds: validClosingPrice,
           });
         } catch (e: unknown) {

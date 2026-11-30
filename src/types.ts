@@ -24,7 +24,7 @@ export interface HistoricalMatch {
   date: string;
   league: string;
   season?: string;
-  takenPrices?: {
+  fileOpeningPrices?: {
     over25?: number;
     under25?: number;
     over25NoVig?: number;
@@ -36,7 +36,8 @@ export interface HistoricalMatch {
     over25NoVig?: number;
     under25NoVig?: number;
   } | null;
-  takenAt?: string;
+  /** Assumed price-taken timestamp (CSV opening columns have no real timestamp). */
+  assumedTakenAt?: string;
   closedAt?: string;
 }
 
@@ -165,7 +166,7 @@ export interface BacktestMatch {
   clv: number | null;
   clvNoVig?: number | null;
   stake: number;
-  takenOdds: number | null;
+  fileOpeningOdds: number | null;
   closingOdds?: number | null;
 }
 

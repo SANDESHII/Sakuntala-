@@ -1,12 +1,28 @@
 import 'dotenv/config';
 import express, { Request, Response } from 'express';
 import compression from 'compression';
-import { runPrediction, runBacktest, getLeagueRatings } from './src/core/engine';
-import { getUpcomingFixtures, checkApiHealth } from './src/services/freeDataService';
-import { LEAGUE_CONFIGS, BACKTEST_CONFIG } from './src/core/constants';
-import { getTeamsForLeague } from './src/data/teamIds';
 import { logger } from './src/services/logger';
-import { BacktestSummary } from './src/types';
+import type { BacktestSummary } from './src/types';
+
+function loadBackendModules() {
+  return Promise.all([
+    import('./src/core/engine'),
+    import('./src/services/freeDataService'),
+    import('./src/core/constants'),
+    import('./src/data/teamIds'),
+  ]).then(([engine, freeData, constants, teamIds]) => ({
+    runPrediction: engine.runPrediction,
+    runBacktest: engine.runBacktest,
+    getLeagueRatings: engine.getLeagueRatings,
+    getUpcomingFixtures: freeData.getUpcomingFixtures,
+    checkApiHealth: freeData.checkApiHealth,
+    LEAGUE_CONFIGS: constants.LEAGUE_CONFIGS,
+    BACKTEST_CONFIG: constants.BACKTEST_CONFIG,
+    getTeamsForLeague: teamIds.getTeamsForLeague,
+  }));
+}
+
+type BackendModules = Awaited<ReturnType<typeof loadBackendModules>>;
 
 function getCliArg(flag: string): string | undefined {
   const prefix = `${flag}=`;
@@ -29,6 +45,12 @@ async function startServer() {
       : Number(process.env.DEFAULT_APP_PORT) || 3000;
   const host = getCliArg('--host') || '0.0.0.0';
 
+  let backendPromise: Promise<BackendModules> | null = null;
+  const getBackend = () => {
+    if (!backendPromise) backendPromise = loadBackendModules();
+    return backendPromise;
+  };
+
   app.use(compression());
   app.use(express.json());
 
@@ -39,6 +61,7 @@ async function startServer() {
         return res.json(lastHealthCheck.data);
       }
 
+      const { checkApiHealth } = await getBackend();
       const [football, odds] = await Promise.all([
         checkApiHealth('api-football'),
         checkApiHealth('the-odds-api'),
@@ -58,16 +81,23 @@ async function startServer() {
     }
   });
 
-  app.get('/api/teams', (req: Request, res: Response) => {
-    const league = ((req.query.league as string) || 'EPL').toUpperCase().replace(/ /g, '_');
-    if (!LEAGUE_CONFIGS[league] && league !== 'STANDARD') {
-      return res.status(400).json({ error: `Unsupported league: ${league}` });
+  app.get('/api/teams', async (req: Request, res: Response) => {
+    try {
+      const { LEAGUE_CONFIGS, getTeamsForLeague } = await getBackend();
+      const league = ((req.query.league as string) || 'EPL').toUpperCase().replace(/ /g, '_');
+      if (!LEAGUE_CONFIGS[league] && league !== 'STANDARD') {
+        return res.status(400).json({ error: `Unsupported league: ${league}` });
+      }
+      return res.json({ league, teams: getTeamsForLeague(league) });
+    } catch (error: unknown) {
+      logger.error('GET /api/teams', error instanceof Error ? error : new Error(String(error)));
+      res.status(500).json({ error: (error as Error).message || 'Failed to load teams' });
     }
-    return res.json({ league, teams: getTeamsForLeague(league) });
   });
 
   app.get('/api/ratings', async (req: Request, res: Response) => {
     try {
+      const { LEAGUE_CONFIGS, getLeagueRatings } = await getBackend();
       const league = ((req.query.league as string) || 'EPL').toUpperCase().replace(/ /g, '_');
       if (!LEAGUE_CONFIGS[league]) {
         return res.status(400).json({ error: `Unsupported league: ${league}` });
@@ -97,12 +127,14 @@ async function startServer() {
         return res.status(400).json({ error: 'Home and away teams must be different' });
       }
 
-      if (asOfDate) {
+      if (asOfDate !== undefined && asOfDate !== '') {
+        if (typeof asOfDate !== 'string') return res.status(400).json({ error: 'Invalid asOfDate format' });
         const date = new Date(asOfDate);
         if (isNaN(date.getTime())) return res.status(400).json({ error: 'Invalid asOfDate format' });
         if (date > new Date()) return res.status(400).json({ error: 'asOfDate cannot be in the future' });
       }
 
+      const { LEAGUE_CONFIGS, runPrediction } = await getBackend();
       const leagueKey = league.toUpperCase().replace(/ /g, '_');
       if (!LEAGUE_CONFIGS[leagueKey] && leagueKey !== 'STANDARD') {
         return res.status(400).json({ error: `Unsupported league: ${league}` });
@@ -122,6 +154,7 @@ async function startServer() {
       const league = (req.query.league as string) || 'EPL';
       const limit = Math.min(Number(req.query.limit) || 10, 50);
 
+      const { LEAGUE_CONFIGS, getUpcomingFixtures } = await getBackend();
       const leagueKey = league.toUpperCase().replace(/ /g, '_');
       if (!LEAGUE_CONFIGS[leagueKey] && leagueKey !== 'STANDARD') {
         return res.status(400).json({ error: `Unsupported league: ${league}` });
@@ -142,6 +175,7 @@ async function startServer() {
 
   app.get('/api/backtest', async (req: Request, res: Response) => {
     try {
+      const { BACKTEST_CONFIG, runBacktest } = await getBackend();
       const forceRefresh = req.query.refresh === '1' || req.query.refresh === 'true';
       const leaguesParam = typeof req.query.leagues === 'string' && req.query.leagues.trim()
         ? req.query.leagues
@@ -204,8 +238,21 @@ async function startServer() {
     }
   });
 
-  let viteServer: { close: () => Promise<void> } | null = null;
-  let viteReady: Promise<{ middlewares: express.RequestHandler; close: () => Promise<void> }> | null = null;
+  type ViteHandle = { middlewares: express.RequestHandler; close: () => Promise<void> };
+  let viteServer: ViteHandle | null = null;
+  let viteReady: Promise<ViteHandle> | null = null;
+
+  const getVite = () => {
+    if (!viteReady) {
+      viteReady = import('vite').then(({ createServer: createViteServer }) =>
+        createViteServer({
+          server: { middlewareMode: true, hmr: false, ws: false, allowedHosts: true },
+          appType: 'spa',
+        })
+      );
+    }
+    return viteReady;
+  };
 
   if (isProd) {
     app.use(express.static('dist'));
@@ -213,14 +260,8 @@ async function startServer() {
       res.sendFile('dist/index.html', { root: '.' });
     });
   } else {
-    viteReady = import('vite').then(({ createServer: createViteServer }) =>
-      createViteServer({
-        server: { middlewareMode: true, hmr: false, ws: false, allowedHosts: true },
-        appType: 'spa',
-      })
-    );
     app.use((req: Request, res: Response, next: express.NextFunction) => {
-      viteReady!
+      getVite()
         .then((vite) => vite.middlewares(req, res, next))
         .catch(next);
     });
@@ -228,19 +269,21 @@ async function startServer() {
 
   const httpServer = app.listen(port, host, () => {
     logger.info('Server', `Quantitative Football AI active on http://${host}:${port} (${process.env.NODE_ENV || 'development'})`);
+    getBackend().catch((err: unknown) => {
+      logger.error('BackendPreload', err instanceof Error ? err : new Error(String(err)));
+    });
+    if (!isProd) {
+      getVite()
+        .then((vite) => {
+          viteServer = vite;
+        })
+        .catch((err: unknown) => {
+          logger.error('ViteInit', err instanceof Error ? err : new Error(String(err)));
+          httpServer.close(() => process.exit(1));
+          setTimeout(() => process.exit(1), 1000).unref();
+        });
+    }
   });
-
-  if (viteReady) {
-    viteReady
-      .then((vite) => {
-        viteServer = vite;
-      })
-      .catch((err: unknown) => {
-        logger.error('ViteInit', err instanceof Error ? err : new Error(String(err)));
-        httpServer.close(() => process.exit(1));
-        setTimeout(() => process.exit(1), 1000).unref();
-      });
-  }
 
   httpServer.on('error', (err: Error) => {
     logger.error('Server', err);

@@ -1,5 +1,5 @@
 import { HistoricalMatch } from '../types';
-import { BACKTEST_CONFIG, DECISION_LEAD_MS } from '../core/constants';
+import { BACKTEST_CONFIG, ASSUMED_OPENING_LEAD_MS } from '../core/constants';
 import { resolveTeam } from '../data/teamIds';
 import { getRecentCsvSeasons } from '../data/utils';
 import { logger } from './logger';
@@ -11,21 +11,6 @@ export interface CsvHistoricalMatch extends HistoricalMatch {
 const csvCache = new Map<string, { rows: CsvHistoricalMatch[]; ts: number }>();
 const csvInFlight = new Map<string, Promise<CsvHistoricalMatch[]>>();
 const CSV_TTL = 6 * 60 * 60 * 1000; // 6 hours
-
-export function assertDistinctSnapshots(
-  takenPrices: HistoricalMatch['takenPrices'] | null | undefined,
-  closingPrices: HistoricalMatch['closingPrices'] | null | undefined,
-  takenAt?: string,
-  closedAt?: string
-): void {
-  if (!closingPrices) return;
-  if (!takenAt || !closedAt || takenAt === closedAt) {
-    throw new Error(`[CLV Sentinel] closingPrices must come from a distinct timestamp (takenAt=${takenAt}, closedAt=${closedAt}).`);
-  }
-  if (takenPrices && closingPrices === takenPrices) {
-    throw new Error('[CLV Sentinel] closingPrices cannot reference the same object as takenPrices.');
-  }
-}
 
 const OPENING_BOOK_PAIRS = [
   { over: 'P>2.5', under: 'P<2.5' },
@@ -243,13 +228,14 @@ export function parseFootballDataCsv(
     };
 
     if (openOver && openUnder) {
-      match.takenPrices = {
+      match.fileOpeningPrices = {
         over25: openOver,
         under25: openUnder,
         over25NoVig: 1 + openOver / openUnder,
         under25NoVig: 1 + openUnder / openOver,
       };
-      match.takenAt = new Date(kickoffMs - DECISION_LEAD_MS).toISOString();
+      // football-data.co.uk CSVs do not record when opening odds were quoted; this timestamp is assumed.
+      match.assumedTakenAt = new Date(kickoffMs - ASSUMED_OPENING_LEAD_MS).toISOString();
     }
 
     if (closeOver && closeUnder) {

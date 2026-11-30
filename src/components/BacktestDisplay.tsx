@@ -149,7 +149,7 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
 
   const handleExportCsv = () => {
     if (!summary?.matches?.length) return;
-    const headers = ['Date', 'League', 'Home', 'Away', 'Score', 'Pick', 'ModelProb', 'ModelSource', 'TakenOdds', 'ClosingOdds', 'CLV_Pct', 'Stake_Pct', 'PnL_Units'];
+    const headers = ['Date', 'League', 'Home', 'Away', 'Score', 'Pick', 'ModelProb', 'ModelSource', 'FileOpeningOdds', 'ClosingOdds', 'Approximate_CLV_Assumed_Timing_Pct', 'Stake_Pct', 'PnL_Units'];
     const rows = filteredMatches.map((m) => [
       m.date || '',
       m.match.league,
@@ -159,7 +159,7 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
       m.prediction.predictionType,
       (m.prediction.rawProbability * 100).toFixed(2),
       m.modelSource || '',
-      m.takenOdds ? m.takenOdds.toFixed(2) : '',
+      m.fileOpeningOdds ? m.fileOpeningOdds.toFixed(2) : '',
       m.closingOdds ? m.closingOdds.toFixed(2) : '',
       m.clv !== null ? m.clv.toFixed(2) : '',
       m.stake.toFixed(2),
@@ -321,7 +321,7 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
         </div>
 
         <div className="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-1.5">
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Average CLV (vs Closing Line)</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Approximate CLV (assumed timing)</p>
           <p
             className={`text-2xl font-mono font-bold tabular-nums ${
               summary.avgClv > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
@@ -392,7 +392,7 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
                     <th className="px-5 py-3">League</th>
                     <th className="px-4 py-3 text-right">Bets</th>
                     <th className="px-4 py-3 text-right">Brier</th>
-                    <th className="px-4 py-3 text-right">Avg CLV</th>
+                    <th className="px-4 py-3 text-right">Approx CLV (assumed timing)</th>
                     <th className="px-5 py-3 text-right">Yield</th>
                   </tr>
                 </thead>
@@ -432,7 +432,7 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
           <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <h3 className="text-sm font-semibold text-slate-950 dark:text-slate-100">Performance by Edge Segment</h3>
             <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-              CLV coverage: {summary.clvCoverage.toFixed(1)}%
+              Approximate CLV coverage (assumed timing): {summary.clvCoverage.toFixed(1)}%
             </span>
           </div>
           <div className="overflow-x-auto">
@@ -443,7 +443,7 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
                   <th className="px-4 py-3 text-right">Bets</th>
                   <th className="px-4 py-3 text-right">Hit Rate</th>
                   <th className="px-4 py-3 text-right">Avg Edge</th>
-                  <th className="px-5 py-3 text-right">Closing CLV</th>
+                  <th className="px-5 py-3 text-right">Approx CLV (assumed timing)</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 text-xs">
@@ -546,8 +546,8 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
                   <th className="px-4 py-3 text-right">Score</th>
                   <th className="px-4 py-3">Pick</th>
                   <th className="px-4 py-3">Model</th>
-                  <th className="px-4 py-3 text-right">Open / Close</th>
-                  <th className="px-4 py-3 text-right">CLV</th>
+                  <th className="px-4 py-3 text-right">File Open / Close</th>
+                  <th className="px-4 py-3 text-right">Approx CLV (assumed timing)</th>
                   <th className="px-5 py-3 text-right">PnL</th>
                 </tr>
               </thead>
@@ -574,7 +574,7 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
                       {row.modelSource === 'MLE_FITTED' ? 'MLE' : 'Fallback'}
                     </td>
                     <td className="px-4 py-2.5 text-right font-mono text-slate-600 dark:text-slate-300 tabular-nums whitespace-nowrap">
-                      {row.takenOdds ? row.takenOdds.toFixed(2) : '--'} /{' '}
+                      {row.fileOpeningOdds ? row.fileOpeningOdds.toFixed(2) : '--'} /{' '}
                       {row.closingOdds ? row.closingOdds.toFixed(2) : '--'}
                     </td>
                     <td

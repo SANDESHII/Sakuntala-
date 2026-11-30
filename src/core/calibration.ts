@@ -376,7 +376,20 @@ export async function fitFromAPI(
     }
 
     const cutoff = asOfDate ? new Date(asOfDate).getTime() : Date.now();
-    const filtered = raw.filter((m) => new Date(m.date).getTime() < cutoff);
+    if (!Number.isFinite(cutoff)) {
+      return {
+        homeAdvantage: MODEL_CONFIG.HOME_ADVANTAGE_GAMMA,
+        rho: DEFAULT_RHO,
+        leagueBase,
+        teams: {},
+        matchesUsed: 0,
+        dataProvider: 'STATIC_PRIOR',
+      };
+    }
+    const filtered = raw.filter((m) => {
+      const ts = new Date(m.date).getTime();
+      return Number.isFinite(ts) && ts < cutoff;
+    });
 
     if (filtered.length < 20) {
       return {

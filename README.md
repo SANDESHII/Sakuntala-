@@ -1,6 +1,6 @@
 # Quantitative Football AI
 
-Dixon-Coles bivariate Poisson analytical terminal with Maximum Likelihood Estimation (MLE), multi-market pricing (Over/Under 1.5/2.5/3.5, 1X2, BTTS), fractional Kelly staking, Closing Line Value (CLV) tracking, league power ratings, and walk-forward historical backtesting.
+Dixon-Coles bivariate Poisson analytical terminal with Maximum Likelihood Estimation (MLE), multi-market pricing (Over/Under 1.5/2.5/3.5, 1X2, BTTS), fractional Kelly staking, approximate CLV (assumed timing) tracking on CSV history, league power ratings, and walk-forward historical backtesting.
 
 ## Run Locally
 - Requires Node >= 20
@@ -13,7 +13,7 @@ Dixon-Coles bivariate Poisson analytical terminal with Maximum Likelihood Estima
 - **Score Model**: Dixon-Coles bivariate Poisson with low-score correlation (`rho`) and time-decay weighted gradient ascent MLE (`TIME_DECAY_PHI = 0.0065 / 3.5` per day, L2 shrinkage `REG_LAMBDA = 2.5`, and `60%` causal shot-quality xG blending when shot data exists).
 - **Multi-Market Derivation**: Derives Over/Under 1.5, 2.5, 3.5, 1X2 probabilities, BTTS Yes/No, and exact scoreline distributions from the unified bivariate Poisson matrix.
 - **Bayesian Anchoring & Staking**: Shrinks pure model probabilities toward the no-vig two-way market prior (`45% model / 55% market prior`), gated at `3.0%` minimum edge and sized via `0.35×` fractional Kelly capped at `5%`.
-- **Walk-Forward Backtest**: Chronological matchday refits strictly prior to kickoff across `football-data.co.uk` CSVs (`2223`–`2526` training/evaluation across EPL, La Liga, Bundesliga, Serie A, Ligue 1), benchmarked against matched-bookmaker no-vig closing Brier score, closing CLV, and 95% confidence intervals.
+- **Walk-Forward Backtest**: Chronological matchday refits strictly prior to kickoff across `football-data.co.uk` CSVs (`2223`–`2526` training/evaluation across EPL, La Liga, Bundesliga, Serie A, Ligue 1), benchmarked against matched-bookmaker no-vig closing Brier score, approximate CLV (assumed timing), and 95% confidence intervals.
 
 ## API Endpoints
 - `GET /api/health` — Live data provider health check.

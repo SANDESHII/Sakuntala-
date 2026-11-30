@@ -379,14 +379,14 @@ async function main() {
     '9. H3b guardrail: unified fallback lambda/mu formula matches diagnostics'
   );
 
-  // 10. H2: asOfDate fallback reflects TEAM_STATS priors, not 1.0
+  // 10. Past-date fallback uses neutral 1.0/1.0 priors (never undated hindsight TEAM_STATS)
   check(
-    fbDiag.homeAttack === TEAM_STATS['ARSENAL'].attackStrength &&
-      fbDiag.homeDefense === TEAM_STATS['ARSENAL'].defenseStrength &&
-      fbDiag.awayAttack === TEAM_STATS['CHELSEA'].attackStrength &&
-      fbDiag.awayDefense === TEAM_STATS['CHELSEA'].defenseStrength &&
-      fbDiag.awayAttack !== 1.0,
-    '10. H2 guardrail: asOfDate fallback uses TEAM_STATS priors'
+    fbDiag.homeAttack === 1.0 &&
+      fbDiag.homeDefense === 1.0 &&
+      fbDiag.awayAttack === 1.0 &&
+      fbDiag.awayDefense === 1.0 &&
+      TEAM_STATS['ARSENAL'].attackStrength !== 1.0,
+    '10. No-hindsight guardrail: asOfDate fallback uses neutral 1.0 priors (not TEAM_STATS)'
   );
 
   // 11. Backtest arithmetic check on synthetic preloadedMatches
@@ -408,8 +408,8 @@ async function main() {
       date: day.toISOString(),
       league: 'EPL',
       season: '2425',
-      takenPrices: { over25: isEvalWindow ? 2.40 : 1.90, under25: isEvalWindow ? 1.65 : 2.00 },
-      takenAt: new Date(day.getTime() - 86400000).toISOString(),
+      fileOpeningPrices: { over25: isEvalWindow ? 2.40 : 1.90, under25: isEvalWindow ? 1.65 : 2.00 },
+      assumedTakenAt: new Date(day.getTime() - 86400000).toISOString(),
       closingPrices: { over25: isEvalWindow ? 2.15 : 1.85, under25: isEvalWindow ? 1.78 : 2.05 },
       closedAt: day.toISOString(),
     });
@@ -446,8 +446,8 @@ async function main() {
     if (m.prediction.predictionType !== 'NO_BET' && m.stake > 0) {
       recomputedPnl += m.pnl;
       recomputedStake += m.stake;
-      if (m.takenOdds && m.closingOdds) {
-        recomputedClvSum += (m.takenOdds / m.closingOdds - 1) * 100;
+      if (m.fileOpeningOdds && m.closingOdds) {
+        recomputedClvSum += (m.fileOpeningOdds / m.closingOdds - 1) * 100;
         recomputedClvCount++;
       }
     }

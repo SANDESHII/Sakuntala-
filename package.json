@@ -15,7 +15,8 @@
     "verify:fit": "tsx scripts/verify_fit_convergence.ts",
     "verify:leakage": "tsx scripts/verify_leakage.ts",
     "verify:all": "npm run typecheck && npm run verify:math && npm run verify:fit && npm run verify:leakage",
-    "baseline": "tsx scripts/baseline.ts"
+    "baseline": "tsx scripts/baseline.ts",
+    "engine:selftest": "tsx engine/ledger_selftest.ts"
   },
   "dependencies": {
     "compression": "^1.8.2",

@@ -171,7 +171,7 @@ export const ResultGrid: FC<ResultGridProps> = memo(({ analysis }) => {
       `xG: ${analysis.homeExpectedGoals.toFixed(2)} - ${analysis.awayExpectedGoals.toFixed(2)} (Total ${combinedXg.toFixed(2)})`,
       `Over 2.5: ${probOver25Pct.toFixed(1)}% (Fair ${(1 / Math.max(probOver25, 0.01)).toFixed(2)})`,
       `Under 2.5: ${probUnder25Pct.toFixed(1)}% (Fair ${(1 / Math.max(probUnder25, 0.01)).toFixed(2)})`,
-      `Verdict: ${effectiveLabel} | Stake: ${effectiveStakePct.toFixed(1)}%`,
+      `Signal: ${effectiveLabel} | Kelly reference: ${effectiveStakePct.toFixed(1)}%`,
     ];
     try {
       await navigator.clipboard.writeText(lines.join('\n'));
@@ -256,13 +256,13 @@ export const ResultGrid: FC<ResultGridProps> = memo(({ analysis }) => {
           }`}
         >
           <div className="flex items-center justify-between gap-4">
-            <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Signal Verdict</span>
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-400">Model vs Market</span>
             <span
               className={`text-xs font-semibold ${
                 isExecute ? 'text-emerald-600 dark:text-emerald-400' : 'text-slate-700 dark:text-slate-300'
               }`}
             >
-              {isExecute ? 'Execute Bet' : 'No Bet'}
+              {isExecute ? 'Edge Above Threshold' : 'No Edge'}
             </span>
           </div>
           <div className="text-2xl font-bold text-slate-950 dark:text-slate-50 tracking-tight">
@@ -270,12 +270,12 @@ export const ResultGrid: FC<ResultGridProps> = memo(({ analysis }) => {
           </div>
           <p className="text-xs text-slate-600 dark:text-slate-400 tabular-nums">
             {isExecute && effectiveOdds !== null
-              ? `Edge +${effectiveEdgePct?.toFixed(1)}% at ${effectiveOdds.toFixed(2)} · Stake ${effectiveStakePct.toFixed(1)}% (${stakeAmount.toFixed(0)} units)`
+              ? `Edge +${effectiveEdgePct?.toFixed(1)}% at ${effectiveOdds.toFixed(2)} · Kelly reference ${effectiveStakePct.toFixed(1)}% (${stakeAmount.toFixed(0)} units)`
               : analysis.isLowConfidence && hasCustomOdds
               ? 'Blocked by low sample confidence (<6 prior matches per club).'
               : hasCustomOdds
               ? 'Edge below 3.0% threshold for entered odds.'
-              : 'Enter bookmaker odds below to compute live edge & Kelly stake.'}
+              : 'Enter bookmaker odds below to compare the model price with the market.'}
           </p>
         </div>
       </div>
@@ -381,7 +381,7 @@ export const ResultGrid: FC<ResultGridProps> = memo(({ analysis }) => {
 
           <div className="space-y-1.5">
             <label htmlFor="calc-bankroll" className="block text-xs font-medium text-slate-600 dark:text-slate-400">
-              Bankroll (Units)
+              Reference bankroll (units)
             </label>
             <input
               id="calc-bankroll"

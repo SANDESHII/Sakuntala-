@@ -357,7 +357,7 @@ export async function loadRecentLeagueCsvMatches(league: string): Promise<CsvHis
   const leagueKey = league.toUpperCase().replace(/ /g, '_');
   if (!BACKTEST_CONFIG.DIVISION_MAP[leagueKey]) return [];
 
-  const candidateSeasons = getRecentCsvSeasons(3, leagueKey);
+  const candidateSeasons = getRecentCsvSeasons(5, leagueKey);
   const settled = await Promise.allSettled(
     candidateSeasons.map((s) => fetchLeagueSeasonCsv(leagueKey, s))
   );

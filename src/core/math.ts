@@ -4,7 +4,7 @@ for (let i = 1; i <= 40; i++) {
   LOG_FACTORIAL[i] = LOG_FACTORIAL[i - 1] + Math.log(i);
 }
 
-import { DEFAULT_RHO } from './constants';
+import { DEFAULT_RHO, PROB_TEMPERATURE, MODEL_CONFIG } from './constants';
 import { DerivedMarkets, ExactScoreProb } from '../types';
 
 /**
@@ -150,6 +150,14 @@ export class DixonColes {
         if (h >= 1 && a >= 1) bttsYes += prob;
       }
     }
+
+    const tempHome = Math.pow(Math.max(homeWin, MODEL_CONFIG.PROBABILITY_FLOOR), 1 / PROB_TEMPERATURE);
+    const tempDraw = Math.pow(Math.max(draw, MODEL_CONFIG.PROBABILITY_FLOOR), 1 / PROB_TEMPERATURE);
+    const tempAway = Math.pow(Math.max(awayWin, MODEL_CONFIG.PROBABILITY_FLOOR), 1 / PROB_TEMPERATURE);
+    const tempSum = tempHome + tempDraw + tempAway;
+    homeWin = tempHome / tempSum;
+    draw = tempDraw / tempSum;
+    awayWin = tempAway / tempSum;
 
     return {
       homeWin,

@@ -121,9 +121,4 @@ What that means for this repo:
 
 ## Licence
 
-Two options are provided. Keep the one you want, rename it to `LICENSE`, and delete the other:
-
-- [`LICENSE-MIT`](LICENSE-MIT): anyone may use, copy, modify and redistribute the code, with attribution, and with no warranty.
-- [`LICENSE-ALL-RIGHTS-RESERVED`](LICENSE-ALL-RIGHTS-RESERVED): all rights reserved, source available for viewing and evaluation only. Use this while the model is meant to stay private and you are deciding on a company structure.
-
-The data is not covered by either licence. It stays under Football-Data's terms above.
+The code in this repository is mine. You are welcome to read it, and to check any claim I make about how the forecasts are produced. Reading it is not permission to copy it, reuse it, or ship it in your own product. The forecasts and the record they sit in are published so they can be checked, not so they can be resold.

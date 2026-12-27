@@ -268,6 +268,22 @@ function fitDixonColes(
     lr *= 0.998;
   }
 
+  // Shrink low-history teams toward the league average so that a team with three or four
+  // matches of history is not fitted as if it were fully known.
+  const SHRINK_MATCHES = 10;
+  let sumAtkShrunk = 0;
+  for (let t = 0; t < numTeams; t++) {
+    const k = Math.min(1, matchCounts[t] / SHRINK_MATCHES);
+    atk[t] = 1 + (atk[t] - 1) * k;
+    def[t] = 1 + (def[t] - 1) * k;
+    sumAtkShrunk += atk[t];
+  }
+  const avgAtkShrunk = sumAtkShrunk / numTeams;
+  for (let t = 0; t < numTeams; t++) {
+    atk[t] /= avgAtkShrunk;
+    def[t] *= avgAtkShrunk;
+  }
+
   const result: Record<string, FittedTeamParams> = {};
   for (let t = 0; t < numTeams; t++) {
     const count = matchCounts[t];

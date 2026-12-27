@@ -36,6 +36,8 @@ export interface HistoricalMatch {
     over25NoVig?: number;
     under25NoVig?: number;
   } | null;
+  /** Which bookmaker the two-way 2.5 prices came from (P, PSC, B365, Avg, Max). */
+  benchmarkBook?: string;
   /** Assumed price-taken timestamp (CSV opening columns have no real timestamp). */
   assumedTakenAt?: string;
   closedAt?: string;
@@ -88,6 +90,8 @@ export interface ModelDiagnostics {
   awayDefense: number;
   homeSampleMatches: number;
   awaySampleMatches: number;
+  /** True when either side has fewer than 6 prior matches in the fitting window. */
+  thinHistory: boolean;
   dataProvider: 'API_FOOTBALL' | 'FOOTBALL_DATA_CSV' | 'STATIC_PRIOR';
 }
 
@@ -190,6 +194,9 @@ export interface LeagueBacktestStats {
 export interface BacktestSummary {
   totalMatches: number;
   brierScore: number;
+  /** Brier of the output the module actually publishes (raw model blended with the market). */
+  posteriorBrier: number;
+  posteriorBrierVsMarket: number | null;
   marketBrier: number | null;
   brierVsMarket: number | null;
   over25Accuracy: number;
@@ -240,6 +247,12 @@ export interface BacktestSummary {
     avgClv: number;
   }[];
   leagueBreakdown?: LeagueBacktestStats[];
+  /** Reliability table of the published output: predicted vs actual over 2.5, ten bins. */
+  calibration: { bin: string; n: number; predicted: number; actual: number }[];
+  /** Season-clustered uncertainty of the model-minus-market Brier gap. */
+  brierSeasonStats: { seasons: number; meanDiff: number; sd: number; se: number; t: number };
+  /** Gap by the bookmaker whose closing price was used, so the mix is never invisible. */
+  brierByBenchmark?: { book: string; n: number; modelBrier: number; marketBrier: number; gap: number }[];
   equityCurve?: EquityCurvePoint[];
   matches: BacktestMatch[];
   error?: string;

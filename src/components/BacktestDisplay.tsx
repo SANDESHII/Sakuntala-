@@ -318,10 +318,15 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
               ? `${brierDiff > 0 ? '+' : ''}${brierDiff.toFixed(5)} (${beatsMarket ? 'beats market' : 'trails market'})`
               : 'Market Brier unavailable'}
           </p>
+          <p className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
+            {summary.posteriorBrierVsMarket !== null && summary.posteriorBrierVsMarket !== undefined
+              ? `Published output: ${summary.posteriorBrier.toFixed(4)} (${summary.posteriorBrierVsMarket > 0 ? '+' : ''}${summary.posteriorBrierVsMarket.toFixed(5)} vs market)`
+              : 'Published-output Brier unavailable'}
+          </p>
         </div>
 
         <div className="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-1.5">
-          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Approximate CLV (assumed timing)</p>
+          <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Price drift, open to close (assumed entry, not a placed bet)</p>
           <p
             className={`text-2xl font-mono font-bold tabular-nums ${
               summary.avgClv > 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-red-600 dark:text-red-400'
@@ -432,7 +437,7 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
           <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
             <h3 className="text-sm font-semibold text-slate-950 dark:text-slate-100">Performance by Edge Segment</h3>
             <span className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
-              Approximate CLV coverage (assumed timing): {summary.clvCoverage.toFixed(1)}%
+              Price-drift coverage (assumed entry): {summary.clvCoverage.toFixed(1)}%
             </span>
           </div>
           <div className="overflow-x-auto">

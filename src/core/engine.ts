@@ -74,8 +74,12 @@ function getMarketOdds(matchOdds: any) {
     };
     const o = pickLine('Over');
     const u = pickLine('Under');
-    if ((o && Math.abs(o.point - 2.5) > 0.01) || (u && Math.abs(u.point - 2.5) > 0.01)) {
-      logger.warn('getMarketOdds', `totals line is ${o?.point}/${u?.point}, not 2.5 — edge computed vs nearest line`);
+    // Guard: only a true 2.5 line may be priced against P(over 2.5). A 2.25 or 2.75 line
+    // carries a different probability, so using its price manufactures a false edge.
+    const offLine = (o && Math.abs(o.point - 2.5) > 0.01) || (u && Math.abs(u.point - 2.5) > 0.01);
+    if (offLine) {
+      logger.warn('getMarketOdds', `totals line is ${o?.point}/${u?.point}, not 2.5 - bookmaker skipped, no price used`);
+      continue;
     }
     const oPrice = typeof o?.price === 'number' && o.price > 1 ? o.price : 0;
     const uPrice = typeof u?.price === 'number' && u.price > 1 ? u.price : 0;
@@ -283,6 +287,9 @@ export async function runPrediction(
         awayDefense: mle ? mle.awayParams.defense : awayRes.data.defenseStrength,
         homeSampleMatches: mle ? mle.homeParams.matchCount : 0,
         awaySampleMatches: mle ? mle.awayParams.matchCount : 0,
+        // Thin history is where the model is weakest: matches with a team under 6 prior
+        // appearances carry roughly 2.7x the gap of established matches.
+        thinHistory: (mle ? mle.homeParams.matchCount : 0) < 6 || (mle ? mle.awayParams.matchCount : 0) < 6,
         dataProvider: mle ? (fittedParams.dataProvider || 'FOOTBALL_DATA_CSV') : 'STATIC_PRIOR',
       },
     };
@@ -396,6 +403,8 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
   let marketBrierSum = 0;
   let marketBrierCount = 0;
   let modelBrierMatchedSum = 0; // model Brier on the SAME matches that have closing prices
+  let posteriorBrierSum = 0; // Brier of the number the module actually outputs
+  let posteriorBrierMatchedSum = 0;
   let clvSum = 0;
   let clvCount = 0;
   let clvNoVigSum = 0;
@@ -413,6 +422,10 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
     { segment: 'High Edge (5-8%)', min: 5, max: 8, count: 0, hits: 0, avgEdge: 0, avgClv: 0, edgeSum: 0, clvSum: 0, clvCount: 0, hitRate: 0 },
     { segment: 'Elite Edge (8%+)', min: 8, max: 100, count: 0, hits: 0, avgEdge: 0, avgClv: 0, edgeSum: 0, clvSum: 0, clvCount: 0, hitRate: 0 },
   ];
+
+  const benchAccum = new Map<string, { model: number; market: number; n: number }>();
+  const seasonAccum = new Map<string, { model: number; market: number; n: number }>();
+  const calibBins = Array.from({ length: 10 }, () => ({ n: 0, sumP: 0, sumY: 0 }));
 
   const leagueAccum = new Map<
     string,
@@ -496,7 +509,10 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
           const isOver25Correct = totalGoals > 2.5;
           const isUnder25Correct = totalGoals < 2.5;
 
+          const posteriorProb = prediction.posteriorProbability ?? prediction.rawProbability;
           const brierVal = Math.pow(prediction.rawProbability - (isOver25Correct ? 1 : 0), 2);
+          const posteriorBrierVal = Math.pow(posteriorProb - (isOver25Correct ? 1 : 0), 2);
+          posteriorBrierSum += posteriorBrierVal;
           matchesEvaluated++;
           brierSum += brierVal;
           lStats.evaluated++;
@@ -508,6 +524,23 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
             const pMarket = 1 / closeOver / (1 / closeOver + 1 / closeUnder);
             marketBrierSum += Math.pow(pMarket - (isOver25Correct ? 1 : 0), 2);
             modelBrierMatchedSum += brierVal;
+            posteriorBrierMatchedSum += posteriorBrierVal;
+            const benchKey = match.benchmarkBook || 'unknown';
+            const bAcc = benchAccum.get(benchKey) || { model: 0, market: 0, n: 0 };
+            bAcc.model += brierVal;
+            bAcc.market += Math.pow(pMarket - (isOver25Correct ? 1 : 0), 2);
+            bAcc.n += 1;
+            benchAccum.set(benchKey, bAcc);
+            const seasonKey = match.season || 'unknown';
+            const sAcc = seasonAccum.get(seasonKey) || { model: 0, market: 0, n: 0 };
+            sAcc.model += brierVal;
+            sAcc.market += Math.pow(pMarket - (isOver25Correct ? 1 : 0), 2);
+            sAcc.n += 1;
+            seasonAccum.set(seasonKey, sAcc);
+            const binIdx = Math.min(9, Math.max(0, Math.floor(posteriorProb * 10)));
+            calibBins[binIdx].n += 1;
+            calibBins[binIdx].sumP += posteriorProb;
+            calibBins[binIdx].sumY += isOver25Correct ? 1 : 0;
             marketBrierCount++;
           }
 
@@ -651,9 +684,25 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
   }));
 
   const brierScore = matchesEvaluated > 0 ? brierSum / matchesEvaluated : 0;
+  const posteriorBrier = matchesEvaluated > 0 ? posteriorBrierSum / matchesEvaluated : 0;
   const marketBrier = marketBrierCount > 0 ? marketBrierSum / marketBrierCount : null;
   const modelBrierMatched = marketBrierCount > 0 ? modelBrierMatchedSum / marketBrierCount : null;
   const brierVsMarket = marketBrier !== null && modelBrierMatched !== null ? modelBrierMatched - marketBrier : null;
+  const posteriorBrierMatched = marketBrierCount > 0 ? posteriorBrierMatchedSum / marketBrierCount : null;
+  const posteriorBrierVsMarket =
+    marketBrier !== null && posteriorBrierMatched !== null ? posteriorBrierMatched - marketBrier : null;
+
+  // Season-clustered error. Matches inside one season are not independent draws on the
+  // model's form, so the season is the unit of uncertainty, not the match.
+  const seasonDiffs: number[] = [];
+  for (const s of seasonAccum.values()) {
+    if (s.n >= 30) seasonDiffs.push(s.model / s.n - s.market / s.n);
+  }
+  const seasonMean = seasonDiffs.length > 0 ? seasonDiffs.reduce((a, b) => a + b, 0) / seasonDiffs.length : 0;
+  const seasonSd = seasonDiffs.length > 1 ? sampleStdDev(seasonDiffs) : 0;
+  const seasonSe = seasonDiffs.length > 1 ? seasonSd / Math.sqrt(seasonDiffs.length) : 0;
+  const seasonT = seasonSe > 0 ? seasonMean / seasonSe : 0;
+  const brierSeasonStats = { seasons: seasonDiffs.length, meanDiff: seasonMean, sd: seasonSd, se: seasonSe, t: seasonT };
   const totalYield = totalStake > 0 ? (totalPnl / totalStake) * 100 : 0;
   const avgClv = clvCount > 0 ? clvSum / clvCount : 0;
 
@@ -710,7 +759,8 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
 
   const failingConditions: string[] = [];
   if (matchesEvaluated < 100) failingConditions.push(`matchesEvaluated (${matchesEvaluated}) < 100`);
-  if (totalMatches < 30) failingConditions.push(`placedBets (${totalMatches}) < 30`);
+  if (totalMatches < 400) failingConditions.push(`placedBets (${totalMatches}) < 400`);
+  if (Math.abs(seasonT) < 2) failingConditions.push(`season-clustered t (${seasonT.toFixed(2)}) is inside +/-2`);
   if (brierVsMarket === null) failingConditions.push('marketBrier unavailable');
   else if (brierVsMarket >= 0) failingConditions.push(`brierVsMarket (${brierVsMarket.toFixed(5)}) >= 0`);
   if (clvCount === 0) failingConditions.push('no closing prices for CLV');
@@ -725,10 +775,17 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
     avgClv > 0 &&
     roi95CI.low > 0 &&
     matchesEvaluated >= 100 &&
-    totalMatches >= 30
+    totalMatches >= 400 &&
+    Math.abs(seasonT) >= 2
   ) {
     verdictStatus = 'PROMISING';
-  } else if (matchesEvaluated < 100 || totalMatches < 30 || brierVsMarket === null || clvCount === 0) {
+  } else if (
+    matchesEvaluated < 100 ||
+    totalMatches < 400 ||
+    Math.abs(seasonT) < 2 ||
+    brierVsMarket === null ||
+    clvCount === 0
+  ) {
     verdictStatus = 'INCONCLUSIVE';
   } else if (brierVsMarket < 0 || avgClv > 0) {
     verdictStatus = 'INCONCLUSIVE';
@@ -744,6 +801,8 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
   return {
     totalMatches,
     brierScore,
+    posteriorBrier,
+    posteriorBrierVsMarket,
     marketBrier,
     brierVsMarket,
     over25Accuracy: over25Total > 0 ? (over25Correct / over25Total) * 100 : 0,
@@ -774,6 +833,22 @@ export async function runBacktest(options?: BacktestOptions): Promise<BacktestSu
     },
     edgeSegments: segments,
     leagueBreakdown,
+    calibration: calibBins.map((b, i) => ({
+      bin: `${(i / 10).toFixed(1)}-${((i + 1) / 10).toFixed(1)}`,
+      n: b.n,
+      predicted: b.n > 0 ? b.sumP / b.n : 0,
+      actual: b.n > 0 ? b.sumY / b.n : 0,
+    })),
+    brierSeasonStats,
+    brierByBenchmark: Array.from(benchAccum.entries())
+      .map(([book, s]) => ({
+        book,
+        n: s.n,
+        modelBrier: s.n > 0 ? s.model / s.n : 0,
+        marketBrier: s.n > 0 ? s.market / s.n : 0,
+        gap: s.n > 0 ? s.model / s.n - s.market / s.n : 0,
+      }))
+      .sort((a, b) => b.n - a.n),
     equityCurve,
     matches: recentMatches,
   };

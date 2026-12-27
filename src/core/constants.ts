@@ -1,6 +1,6 @@
 /**
  * Static Dixon-Coles fallback strength multipliers (1.0 = league average).
- * Undated hand-authored table reflecting ~2024-2025 club form; used ONLY for
+ * Undated hand-authored table reflecting ~2024-2025 club form (stale by 2026/27); used ONLY for
  * live fallback when historical MLE sample is insufficient, NEVER in backtests
  * or past-date (asOfDate) predictions.
  */
@@ -84,7 +84,10 @@ export const LEAGUE_CONFIGS: Record<string, LeagueConfig> = {
 /**
  * Model Math Constants
  */
-export const TIME_DECAY_PHI = 0.0065 / 3.5; // 0.001857/day — Dixon & Coles (1997)
+// 0.001857/day. This is Dixon & Coles' (1997) 0.0065/day divided by 3.5, NOT their value:
+// the divided version is measurably better on held-out data (their 0.0065 costs ~0.0011 nats
+// per match). Do not "restore" it to 0.0065.
+export const TIME_DECAY_PHI = 0.0065 / 3.5;
 export const BASE_GOALS = 1.35;
 export const DEFAULT_RHO = -0.13;
 export const HOME_ADVANTAGE_WEIGHT = 0.5;

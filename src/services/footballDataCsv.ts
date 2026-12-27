@@ -183,6 +183,7 @@ export function parseFootballDataCsv(
     let openUnder: number | undefined;
     let closeOver: number | undefined;
     let closeUnder: number | undefined;
+    let benchmarkBook: string | undefined;
 
     for (const pair of MATCHED_BOOKMAKER_PAIRS) {
       const oo = readValidPrice(row, headerIndex, pair.openOver);
@@ -194,6 +195,7 @@ export function parseFootballDataCsv(
         openUnder = ou;
         closeOver = co;
         closeUnder = cu;
+        benchmarkBook = pair.closeOver;
         break;
       }
     }
@@ -225,6 +227,7 @@ export function parseFootballDataCsv(
       league: leagueKey,
       season,
       closingPrices: null,
+      ...(benchmarkBook ? { benchmarkBook } : {}),
     };
 
     if (openOver && openUnder) {
@@ -350,7 +353,7 @@ function dedupeAndSortMatches(rows: CsvHistoricalMatch[]): CsvHistoricalMatch[] 
 }
 
 /**
- * Load recent historical match CSVs for a single league (rolling 3 seasons) for MLE fitting.
+ * Load recent historical match CSVs for a single league (rolling 5 seasons) for MLE fitting.
  * Gracefully degrades if any individual season is unavailable.
  */
 export async function loadRecentLeagueCsvMatches(league: string): Promise<CsvHistoricalMatch[]> {

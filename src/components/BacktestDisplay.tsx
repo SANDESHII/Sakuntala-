@@ -117,6 +117,233 @@ const EquityCurveChart: FC<{ points: EquityCurvePoint[]; totalPnl: number; maxDr
   );
 };
 
+/**
+ * Calibration and error panel: the reliability table of the published output, the
+ * model-minus-market gap clustered by season, and that gap broken down by the
+ * bookmaker whose closing price was used. Read-only, no state, no dependencies.
+ */
+const CalibrationPanel: FC<{ summary: BacktestSummary }> = ({ summary }) => {
+  const bins = summary.calibration ?? [];
+  const season = summary.brierSeasonStats;
+  const byBook = useMemo(
+    () => [...(summary.brierByBenchmark ?? [])].sort((a, b) => b.n - a.n),
+    [summary.brierByBenchmark]
+  );
+
+  const ciLow = season ? season.meanDiff - 1.96 * season.se : 0;
+  const ciHigh = season ? season.meanDiff + 1.96 * season.se : 0;
+  const separable = season ? Math.abs(season.t) >= 2 : false;
+  const signed = (value: number, digits: number) => `${value > 0 ? '+' : ''}${value.toFixed(digits)}`;
+  const pct = (value: number) => `${(value * 100).toFixed(1)}%`;
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* Reliability table of the published output */}
+      <div className="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+          <h3 className="text-sm font-semibold text-slate-950 dark:text-slate-100">
+            Calibration of the published output
+          </h3>
+          <p className="text-xs text-slate-600 dark:text-slate-400">
+            Over 2.5 goals, in ten bins of predicted probability. Grey bar is what the model said,
+            green bar is what happened. A calibrated model has the two bars level in every row.
+          </p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <th className="px-5 py-3">Predicted bin</th>
+                <th className="px-4 py-3 text-right">Matches</th>
+                <th className="px-4 py-3 text-right">Predicted</th>
+                <th className="px-4 py-3 text-right">Actual</th>
+                <th className="px-4 py-3 text-right">Gap</th>
+                <th className="px-5 py-3">Predicted / actual</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 text-xs">
+              {bins.map((bin) => {
+                const empty = bin.n === 0;
+                const gap = bin.actual - bin.predicted;
+                return (
+                  <tr
+                    key={bin.bin}
+                    className={`hover:bg-slate-50 dark:hover:bg-slate-800/30 ${empty ? 'opacity-40' : ''}`}
+                  >
+                    <td className="px-5 py-2.5 font-mono text-slate-700 dark:text-slate-200 tabular-nums whitespace-nowrap">
+                      {bin.bin}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono text-slate-600 dark:text-slate-300 tabular-nums">
+                      {empty ? '--' : bin.n.toLocaleString()}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono text-slate-600 dark:text-slate-300 tabular-nums">
+                      {empty ? '--' : pct(bin.predicted)}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono text-slate-800 dark:text-slate-200 tabular-nums">
+                      {empty ? '--' : pct(bin.actual)}
+                    </td>
+                    <td
+                      className={`px-4 py-2.5 text-right font-mono tabular-nums ${
+                        empty
+                          ? 'text-slate-400 dark:text-slate-500'
+                          : Math.abs(gap) > 0.02
+                          ? 'text-amber-600 dark:text-amber-400'
+                          : 'text-slate-500 dark:text-slate-400'
+                      }`}
+                    >
+                      {empty ? '--' : `${signed(gap * 100, 1)}pp`}
+                    </td>
+                    <td className="px-5 py-2.5">
+                      {empty ? (
+                        <span className="text-xs text-slate-400 dark:text-slate-500">no matches</span>
+                      ) : (
+                        <div className="w-32 space-y-1">
+                          <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div
+                              className="h-full bg-slate-400 dark:bg-slate-500"
+                              style={{ width: `${Math.min(100, Math.max(0, bin.predicted * 100))}%` }}
+                            />
+                          </div>
+                          <div className="h-1.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                            <div
+                              className="h-full bg-emerald-500"
+                              style={{ width: `${Math.min(100, Math.max(0, bin.actual * 100))}%` }}
+                            />
+                          </div>
+                        </div>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
+              {bins.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="px-5 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+                    No calibration bins returned for this run.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div className="space-y-6">
+        {/* Season-clustered uncertainty of the gap */}
+        <div className="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 space-y-4">
+          <div>
+            <h3 className="text-sm font-semibold text-slate-950 dark:text-slate-100">
+              Model minus market, clustered by season
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Matches inside one season are not independent draws, so the season is the unit of
+              uncertainty. Positive means the model is behind the closing price.
+            </p>
+          </div>
+
+          {season && season.seasons > 0 ? (
+            <>
+              <div className="grid grid-cols-2 gap-4">
+                <div className="space-y-1">
+                  <p className="text-xs font-medium text-slate-600 dark:text-slate-400">Mean gap per season</p>
+                  <p
+                    className={`text-2xl font-mono font-bold tabular-nums ${
+                      season.meanDiff > 0 ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'
+                    }`}
+                  >
+                    {signed(season.meanDiff, 5)}
+                  </p>
+                </div>
+                <div className="space-y-1">
+                  <p className="text-xs font-medium text-slate-600 dark:text-slate-400">t-statistic</p>
+                  <p
+                    className={`text-2xl font-mono font-bold tabular-nums ${
+                      separable ? 'text-amber-600 dark:text-amber-400' : 'text-slate-950 dark:text-slate-50'
+                    }`}
+                  >
+                    {signed(season.t, 2)}
+                  </p>
+                </div>
+              </div>
+
+              <p className="text-xs font-mono text-slate-600 dark:text-slate-300 tabular-nums">
+                95% CI [{signed(ciLow, 5)}, {signed(ciHigh, 5)}] · {season.seasons} seasons · sd{' '}
+                {season.sd.toFixed(5)} · se {season.se.toFixed(5)}
+              </p>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 border-t border-slate-100 dark:border-slate-800/60 pt-3">
+                {separable
+                  ? 'The gap is larger than season-to-season noise at this sample: |t| is at or above 2.'
+                  : 'The gap cannot be separated from season-to-season noise at this sample: |t| is below 2, so do not quote it as a settled number.'}
+              </p>
+            </>
+          ) : (
+            <p className="text-xs text-slate-500 dark:text-slate-400">
+              No season carried enough matches to cluster the error.
+            </p>
+          )}
+        </div>
+
+        {/* Gap by bookmaker */}
+        <div className="bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800">
+            <h3 className="text-sm font-semibold text-slate-950 dark:text-slate-100">Gap by bookmaker</h3>
+            <p className="text-xs text-slate-600 dark:text-slate-400">
+              Each row uses only matches whose closing price came from that book, so the mix is never
+              hidden behind an average.
+            </p>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left border-collapse">
+              <thead>
+                <tr className="border-b border-slate-200 dark:border-slate-800 text-xs font-medium text-slate-500 dark:text-slate-400">
+                  <th className="px-5 py-3">Book</th>
+                  <th className="px-4 py-3 text-right">Matches</th>
+                  <th className="px-4 py-3 text-right">Model</th>
+                  <th className="px-4 py-3 text-right">Market</th>
+                  <th className="px-5 py-3 text-right">Gap</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800/70 text-xs">
+                {byBook.map((row) => (
+                  <tr key={row.book} className="hover:bg-slate-50 dark:hover:bg-slate-800/30">
+                    <td className="px-5 py-2.5 font-medium text-slate-900 dark:text-slate-100 whitespace-nowrap">
+                      {row.book}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono text-slate-600 dark:text-slate-300 tabular-nums">
+                      {row.n.toLocaleString()}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono text-slate-600 dark:text-slate-300 tabular-nums">
+                      {row.modelBrier.toFixed(4)}
+                    </td>
+                    <td className="px-4 py-2.5 text-right font-mono text-slate-600 dark:text-slate-300 tabular-nums">
+                      {row.marketBrier.toFixed(4)}
+                    </td>
+                    <td
+                      className={`px-5 py-2.5 text-right font-mono tabular-nums ${
+                        row.gap > 0 ? 'text-red-600 dark:text-red-400' : 'text-emerald-600 dark:text-emerald-400'
+                      }`}
+                    >
+                      {signed(row.gap, 5)}
+                    </td>
+                  </tr>
+                ))}
+                {byBook.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="px-5 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+                      No closing price carried a named bookmaker in this run.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 export const BacktestDisplay: FC<BacktestDisplayProps> = ({
   summary,
   loading,
@@ -379,6 +606,9 @@ export const BacktestDisplay: FC<BacktestDisplayProps> = ({
           maxDrawdown={summary.maxDrawdown}
         />
       )}
+
+      {/* Calibration & Error */}
+      <CalibrationPanel summary={summary} />
 
       {/* League Breakdown & Edge Segments */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

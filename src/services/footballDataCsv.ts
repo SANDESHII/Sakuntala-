@@ -3,6 +3,7 @@ import { BACKTEST_CONFIG, ASSUMED_OPENING_LEAD_MS } from '../core/constants';
 import { resolveTeam } from '../data/teamIds';
 import { getRecentCsvSeasons } from '../data/utils';
 import { logger } from './logger';
+import { checkFetchedText, FetchCheckError } from './fetchCheck';
 
 export interface CsvHistoricalMatch extends HistoricalMatch {
   season: string;
@@ -288,14 +289,22 @@ async function fetchCsvWithRetry(
       }
 
       const text = await res.text();
-      if (!text.includes('HomeTeam') || !text.includes('FTHG')) {
-        throw new Error(`Invalid CSV payload received from ${url}`);
-      }
+      // A 200 is not proof the file arrived. Blocked, consent-walled and empty
+      // responses all answer 200 with HTML, and parsing one of those used to look
+      // exactly like a season with no matches. Stop loudly instead.
+      checkFetchedText(text, {
+        url,
+        expected: ['HomeTeam', 'FTHG', 'FTAG', 'Date'],
+        requireAll: true,
+        minLength: 200,
+      });
 
       return text;
     } catch (err: unknown) {
       clearTimeout(timer);
       lastError = err instanceof Error ? err : new Error(String(err));
+      // A failed content check is final: the same block will answer the same way.
+      if (err instanceof FetchCheckError) break;
       const isHttpPermanent = /^HTTP 4\d\d\b/.test(lastError.message) && !lastError.message.startsWith('HTTP 429');
       if (isHttpPermanent || attempt >= retries) {
         break;

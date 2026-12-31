@@ -291,6 +291,11 @@ export async function runPrediction(
         // appearances carry roughly 2.7x the gap of established matches.
         thinHistory: (mle ? mle.homeParams.matchCount : 0) < 6 || (mle ? mle.awayParams.matchCount : 0) < 6,
         dataProvider: mle ? (fittedParams.dataProvider || 'FOOTBALL_DATA_CSV') : 'STATIC_PRIOR',
+        shotBlendMatches: mle ? (fittedParams.shotBlendMatches ?? 0) : 0,
+        shotBlendCoverage:
+          mle && fittedParams.matchesUsed
+            ? (fittedParams.shotBlendMatches ?? 0) / fittedParams.matchesUsed
+            : 0,
       },
     };
   } catch (err: unknown) {

@@ -152,9 +152,12 @@ export class DixonColes {
     }
 
     const tempHome = Math.pow(Math.max(homeWin, MODEL_CONFIG.PROBABILITY_FLOOR), 1 / PROB_TEMPERATURE);
-    // The temperature sharpens home/away but must not be applied to the draw: the raw
-    // draw probability is already calibrated (25.09% predicted vs 24.84% actual on 4,231
-    // held-out matches), and tempering it drags draws a full point light.
+    // The temperature is applied to all three outcomes and the vector is renormalised.
+    // Earlier versions left the draw untempered, on the argument that the raw draw
+    // probability was already calibrated and that tempering it dragged draws a point
+    // light. That was superseded on 29 December 2026 (commit 2851bd6), and the draw is
+    // now scaled like the other two. Do not restore the old behaviour without re-running
+    // the backtest: the two versions give different 1X2 numbers.
     const tempDraw = Math.pow(Math.max(draw, MODEL_CONFIG.PROBABILITY_FLOOR), 1 / PROB_TEMPERATURE);
     const tempAway = Math.pow(Math.max(awayWin, MODEL_CONFIG.PROBABILITY_FLOOR), 1 / PROB_TEMPERATURE);
     const tempSum = tempHome + tempDraw + tempAway;

@@ -57,8 +57,10 @@ async function startServer() {
   let lastHealthCheck: { data: Record<string, unknown>; ts: number } | null = null;
   app.get('/api/health', async (_req: Request, res: Response) => {
     try {
+      const { ledgerStatus } = await import('./src/services/callLedger');
+      const quota = await ledgerStatus();
       if (lastHealthCheck && Date.now() - lastHealthCheck.ts < 60000) {
-        return res.json(lastHealthCheck.data);
+        return res.json({ ...(lastHealthCheck.data as Record<string, unknown>), quota });
       }
 
       const { checkApiHealth } = await getBackend();
@@ -72,6 +74,7 @@ async function startServer() {
           apiFootball: football ? 'HEALTHY' : 'DOWN',
           theOddsApi: odds ? 'HEALTHY' : 'DOWN',
         },
+        quota,
         timestamp: new Date().toISOString(),
       };
       lastHealthCheck = { data: healthData, ts: Date.now() };

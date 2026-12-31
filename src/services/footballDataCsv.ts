@@ -4,6 +4,7 @@ import { resolveTeam } from '../data/teamIds';
 import { getRecentCsvSeasons } from '../data/utils';
 import { logger } from './logger';
 import { checkFetchedText, FetchCheckError } from './fetchCheck';
+import { reserve, commit } from './callLedger';
 
 export interface CsvHistoricalMatch extends HistoricalMatch {
   season: string;
@@ -266,6 +267,9 @@ async function fetchCsvWithRetry(
   let lastError: Error | null = null;
 
   for (let attempt = 0; attempt <= retries; attempt++) {
+    // Every file download is a call against the source's allowance. Football-data asks for
+    // at most two automated sessions a week, so this is the only place that can enforce it.
+    const reservation = await reserve('football-data', 'football-data-csv', 1, { purpose: `GET ${url}` });
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
@@ -311,6 +315,8 @@ async function fetchCsvWithRetry(
       }
       logger.warn('footballDataCsv', `Retry ${attempt + 1}/${retries} for ${url}: ${lastError.message}`);
       await new Promise((r) => setTimeout(r, 400 * (attempt + 1)));
+    } finally {
+      await commit(reservation, { calls: 1, readAt: new Date() });
     }
   }
 

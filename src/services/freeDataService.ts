@@ -3,8 +3,7 @@ import { FixtureMatch, HistoricalMatch, InternalTeamData, DataSource } from '../
 import { inferSeason, getLeagueConfig } from '../data/utils';
 import { LEAGUE_CONFIGS, BASE_GOALS } from '../core/constants';
 import { logger } from './logger';
-
-const quotas = new Map<string, { consumed: number; resetDate: string }>();
+import { reserve, commit } from './callLedger';
 const cache = new Map<string, { data: unknown; timestamp: number }>();
 const promiseCache = new Map<string, Promise<unknown>>();
 
@@ -116,20 +115,6 @@ async function isSourceReady(api: DataSource): Promise<boolean> {
   return checkApiHealth(api);
 }
 
-function reserveQuota(source: DataSource): void {
-  const today = new Date().toISOString().split('T')[0];
-  const limit = source === 'the-odds-api' ? 50 : 100;
-  let q = quotas.get(source);
-  if (!q || q.resetDate !== today) {
-    q = { consumed: 0, resetDate: today };
-  }
-  if (q.consumed >= limit) {
-    throw new Error(`[Network] Quota exceeded for ${source}`);
-  }
-  q.consumed += 1;
-  quotas.set(source, q);
-}
-
 async function fetchWithRetry<T>(
   source: DataSource,
   url: string,
@@ -145,7 +130,10 @@ async function fetchWithRetry<T>(
   }
 
   for (let attempt = 0; attempt <= retries; attempt++) {
-    reserveQuota(source);
+    // Reserve before spending. Throws QuotaExceeded, and sends nothing, when the source
+    // has no calls left; the reservation is settled in the finally block whether the
+    // request succeeded or not, because a failed request still spent a call.
+    const reservation = await reserve(source, 'freeDataService', 1, { purpose: `GET ${url}` });
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 15000);
 
@@ -190,6 +178,8 @@ async function fetchWithRetry<T>(
         continue;
       }
       throw e;
+    } finally {
+      await commit(reservation, { calls: 1, readAt: new Date() });
     }
   }
 

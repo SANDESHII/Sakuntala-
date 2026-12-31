@@ -33,6 +33,13 @@ export interface FittedLeagueParams {
   teams: Record<string, FittedTeamParams>;
   matchesUsed?: number;
   dataProvider?: 'API_FOOTBALL' | 'FOOTBALL_DATA_CSV' | 'STATIC_PRIOR';
+  /**
+   * How many matches in the fit carried shots on target, so XG_BLEND_WEIGHT could apply.
+   * Zero means a goals-only fit: the same code, but not the configuration the backtest
+   * measures. API-Football fixtures carry goals only, so a fit that falls back to them
+   * lands here.
+   */
+  shotBlendMatches?: number;
 }
 
 interface MatchData {
@@ -74,6 +81,7 @@ function fitDixonColes(
       teams: {},
       matchesUsed: 0,
       dataProvider: 'STATIC_PRIOR',
+      shotBlendMatches: 0,
     };
   }
 
@@ -125,6 +133,7 @@ function fitDixonColes(
   }
 
   const shotConversionRate = weightedShotUnits > 0 ? weightedShotGoals / weightedShotUnits : 0;
+  let shotBlendMatches = 0;
 
   for (let i = 0; i < n; i++) {
     const m = matches[i];
@@ -136,6 +145,7 @@ function fitDixonColes(
       m.homeShotsOnTarget !== undefined &&
       m.awayShotsOnTarget !== undefined
     ) {
+      shotBlendMatches++;
       const hOff = Math.max(0, (m.homeShots ?? m.homeShotsOnTarget) - m.homeShotsOnTarget);
       const aOff = Math.max(0, (m.awayShots ?? m.awayShotsOnTarget) - m.awayShotsOnTarget);
       const xgH = Math.min(8.0, shotConversionRate * (m.homeShotsOnTarget + OFF_TARGET_SHOT_WEIGHT * hOff));
@@ -295,7 +305,7 @@ function fitDixonColes(
     };
   }
 
-  return { homeAdvantage: gamma, rho, leagueBase, teams: result, matchesUsed: n };
+  return { homeAdvantage: gamma, rho, leagueBase, teams: result, matchesUsed: n, shotBlendMatches };
 }
 
 const fittedCache = new Map<string, { params: FittedLeagueParams; ts: number }>();
@@ -388,6 +398,7 @@ export async function fitFromAPI(
         teams: {},
         matchesUsed: 0,
         dataProvider: 'STATIC_PRIOR',
+        shotBlendMatches: 0,
       };
     }
 
@@ -400,6 +411,7 @@ export async function fitFromAPI(
         teams: {},
         matchesUsed: 0,
         dataProvider: 'STATIC_PRIOR',
+        shotBlendMatches: 0,
       };
     }
     const filtered = raw.filter((m) => {
@@ -415,6 +427,7 @@ export async function fitFromAPI(
         teams: {},
         matchesUsed: 0,
         dataProvider: 'STATIC_PRIOR',
+        shotBlendMatches: 0,
       };
     }
 
@@ -433,6 +446,13 @@ export async function fitFromAPI(
 
     const params = fitDixonColes(matches, leagueBase);
     params.dataProvider = dataProvider;
+    if (dataProvider === 'API_FOOTBALL' && XG_BLEND_WEIGHT > 0 && (params.shotBlendMatches ?? 0) === 0) {
+      // Say it out loud rather than let a goals-only fit pass as the tested model.
+      logger.warn(
+        'fitFromAPI_shot_blend',
+        `${leagueKey}: none of the ${params.matchesUsed} matches in this fit carried shots on target (source ${dataProvider}), so XG_BLEND_WEIGHT had nothing to blend. This fit is goals-only and is not the configuration the backtest measures.`
+      );
+    }
     if (isLive) fittedCache.set(leagueKey, { params, ts: Date.now() });
     return params;
   };

@@ -93,6 +93,10 @@ export interface ModelDiagnostics {
   /** True when either side has fewer than 6 prior matches in the fitting window. */
   thinHistory: boolean;
   dataProvider: 'API_FOOTBALL' | 'FOOTBALL_DATA_CSV' | 'STATIC_PRIOR';
+  /** Matches in this fit that carried shots on target, so the shot blend could apply. */
+  shotBlendMatches: number;
+  /** shotBlendMatches divided by matches used. Zero means a goals-only fit. */
+  shotBlendCoverage: number;
 }
 
 export interface AnalysisResult {

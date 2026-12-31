@@ -6,33 +6,37 @@ A Dixon-Coles football probability model for Europe's five biggest leagues. It f
 
 ## Current result
 
-Last full walk-forward run: 18 December 2026, commit `4d50ee5`. The full output is in [`docs/baseline_backtest.json`](docs/baseline_backtest.json), and its `meta` block records the run date, the commit and the match counts.
+The numbers below are read directly from [`docs/baseline_backtest.json`](docs/baseline_backtest.json) as it is committed in this repository. That file carries no run stamp: it has no `meta` block, so the date and the commit of the run it records are not stored in it.
 
 | Measure | Value |
 | --- | --- |
-| Matches evaluated | 4,209 (of 7,787 downloaded) |
-| Model Brier score, Over 2.5 | 0.2417 |
-| Closing market Brier, same matches | 0.2368 |
-| Model minus market | +0.0049 (model is worse; lower is better) |
-| Bets placed by the model's own signals | 174 |
-| P&L / yield | +2.48 units / +0.59% |
-| Average CLV | +0.22% (95% CI -1.16% to +1.59%) |
-| ROI 95% confidence interval | -18.1% to +19.3% |
-| Max drawdown | 49.06 units |
-| Over 2.5 hit rate | 50.0% |
-| Under 2.5 hit rate | 39.2% |
+| Matches evaluated | 4,052 (of 7,630 downloaded) |
+| Model Brier score, Over 2.5 | 0.2423 |
+| Closing market Brier, same matches | 0.2373 |
+| Model minus market | +0.0050 (model is worse; lower is better) |
+| Bets placed by the model's own signals | 170 |
+| P&L / yield | +14.77 units / +3.76% |
+| Average CLV | -0.04% (95% CI -1.39% to +1.32%) |
+| ROI 95% confidence interval | -15.9% to +23.4% |
+| Max drawdown | 34.08 units |
+| Over 2.5 hit rate | 53.8% |
+| Under 2.5 hit rate | 38.2% |
 
-The backtest computes its own verdict from three conditions: a Brier score better than the market, a positive average CLV, and a 95% confidence interval on ROI that stays above zero. On this run the verdict is **INCONCLUSIVE**: the model is behind the market on Brier while average CLV came out marginally positive, which the rule reads as too noisy to call. The baseline committed before this run (170 bets, average CLV -0.04%) came out **NO_EDGE**. Both mean the same thing to a user: nothing here is proven.
+The backtest computes its own verdict from six conditions: a Brier score better than the market, a positive average CLV, a 95% confidence interval on ROI that stays above zero, at least 100 matches evaluated, at least 400 bets placed, and a season-clustered t outside plus or minus 2. On this run the verdict is **NO_EDGE**, failing three of them: the model is behind the market on Brier (+0.0050), average CLV is negative (-0.04%), and the ROI interval crosses zero.
 
-Same run, by league:
+The 400-bet condition is worth reading carefully, because it is not a formality. This run placed 170 bets from 4,052 matches, about four per cent. Reaching 400 at that rate needs roughly 9,700 matches. So at the current bet rate the verdict cannot return **PROMISING** within a season, whatever the model does. Treat it as a description of this run, not as a test that could be passed.
+
+A later walk-forward run was reported in conversation on 18 December 2026, at commit `4d50ee5`. Its output was never committed to this repository, so its numbers are not quoted here and the table above does not describe it. `npm run baseline` writes a `meta` block with the run date, commit and match counts; the committed file predates that. Regenerating and committing it is the only way this table can describe a newer run.
+
+Same run, by league, again read from the committed file:
 
 | League | Matches | Bets | Yield | Brier |
 | --- | --- | --- | --- | --- |
-| EPL | 910 | 33 | +16.3% | 0.2450 |
-| La Liga | 922 | 68 | -29.7% | 0.2401 |
-| Bundesliga | 729 | 30 | +19.5% | 0.2281 |
-| Serie A | 910 | 26 | +35.0% | 0.2495 |
-| Ligue 1 | 738 | 17 | +5.5% | 0.2434 |
+| EPL | 870 | 27 | +32.8% | 0.2455 |
+| La Liga | 889 | 72 | -32.6% | 0.2413 |
+| Bundesliga | 702 | 28 | +12.6% | 0.2290 |
+| Serie A | 880 | 26 | +45.9% | 0.2500 |
+| Ligue 1 | 711 | 17 | +36.7% | 0.2433 |
 
 Those are small bet counts with a wide interval. Read the spread as noise, not as four leagues with an edge.
 
@@ -45,6 +49,7 @@ Those are small bet counts with a wide interval. Read the spread as noise, not a
 - **No team news, lineups, injuries or referee data.** It is a results-and-shots model.
 - **The static team table is undated.** `TEAM_STATS` in `src/core/constants.ts` is a hand-written snapshot from roughly the 2024-25 season. It is used only as a live fallback when there is too little history, and never in backtests or past-date predictions.
 - **Live data is optional.** The two API keys add live fixtures and live odds. Without them the model still fits from CSV history and you type the odds yourself.
+- **The live fit can be goals-only without saying so in the old code.** The shot blend needs shots on target, and API-Football fixtures carry goals and nothing else. When the CSV history is unavailable and the fit falls back to those fixtures, `XG_BLEND_WEIGHT` has nothing to blend and the model that runs is not the model the backtest measured. Every prediction now reports `shotBlendMatches` and `shotBlendCoverage` in its diagnostics, and the fit logs a warning when this happens. A zero coverage figure means a goals-only fit.
 - **The free data is not licensed for commercial use.** See [Data and terms](#data-and-terms).
 - **It is not betting advice, and it places no bets.**
 
@@ -78,6 +83,15 @@ npm run verify:leakage
 - Optional: copy `.env.example` to `.env` and fill in `API_FOOTBALL_KEY` and/or `ODDS_API_KEY`. **Both keys are optional.** With no keys, `/api/health` reports `DEGRADED`, the model fits from football-data.co.uk CSVs, and the UI asks you to type the bookmaker odds.
 - `npm run dev`, then open the printed URL. `npm run build` produces a production bundle.
 
+### The call ledger
+
+Every provider request is reserved from one ledger before it is made, and written back with the time it was read (`src/services/callLedger.ts`). A request that would take a source below its remaining allowance fails closed, before it sends anything, with a `QuotaExceeded` naming the source, the calls wanted, the calls available and when the window clears.
+
+- Budgets live in one place, `SOURCE_BUDGETS`: 100 calls a day for API-Football, 50 a day for The Odds API, and 50 files a rolling week for football-data.co.uk, which is two full backtest runs and matches the twice-weekly allowance in its terms.
+- Windows roll: a call counts for a day or a week from the time it was read, not from midnight, and the count survives a restart because it is written to disk.
+- Set `CALL_LEDGER_PATH` to keep the ledger on disk. Without it the ledger is in memory, which is what the browser build uses and what the old counter always did.
+- `GET /api/health` returns the ledger: used, reserved, available and per-job totals for each source.
+
 ## Model constants
 
 All of these live in `src/core/constants.ts`.
@@ -100,7 +114,7 @@ Backtest window, from `BACKTEST_CONFIG`: training seasons `2223`, `2324`, `2425`
 
 ## API endpoints
 
-- `GET /api/health`: data provider health. Reports `DEGRADED` when the optional keys are missing.
+- `GET /api/health`: data provider health, plus the call ledger (used, reserved and available per source). Reports `DEGRADED` when the optional keys are missing.
 - `GET /api/teams?league=EPL`: canonical team registry for a league.
 - `GET /api/ratings?league=EPL`: fitted Dixon-Coles attack and defence multipliers.
 - `GET /api/fixtures?league=EPL`: upcoming fixtures (needs `API_FOOTBALL_KEY`).
